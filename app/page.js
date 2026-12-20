@@ -47,12 +47,22 @@ const AUDIENCES = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero: full-screen photo, words on the dark side of the frame */}
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={`container ${styles.heroGrid}`}>
+        <Image
+          src="/images/jermaine-restoration-revolution-hero.jpg"
+          alt="Jermaine Wong, microphone in hand, speaking to an audience at The Restoration Revolution in London"
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroPhoto}
+        />
+        <div className={styles.heroShade} aria-hidden="true" />
+        <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroText}>
-            <h1 id="hero-title" className="display-xl">
-              Before the next retaliation, there is a choice.
+            <h1 id="hero-title" className={styles.heroTitle}>
+              <span className={styles.heroHello}>Hi, I&rsquo;m Jermaine Wong.</span>{' '}
+              I help young people deal with anger and hurt through theatre, film and spoken word.
             </h1>
             <p className={`text-lg ${styles.heroLede}`}>
               Learn 2 Live Legacy uses theatre, film and spoken word to help young people respond to harm with
@@ -63,21 +73,13 @@ export default function Home() {
               <Link href="/our-son#trailer" className="btn-ghost">Watch the trailer</Link>
             </div>
           </div>
-          <figure className={styles.heroFigure}>
-            <div className={styles.heroImage}>
-              <Image
-                src="/images/jermaine-restoration-revolution-keynote.jpg"
-                alt="Jermaine Wong, microphone in hand, speaking to an audience at The Restoration Revolution in London"
-                width={750}
-                height={500}
-                priority
-                sizes="(max-width: 900px) 100vw, 560px"
-              />
-            </div>
-            <figcaption className={styles.credit}>
-              Jermaine Wong at The Restoration Revolution, London. Photo: Becky Wood for SHiFT.
-            </figcaption>
-          </figure>
+          <div className={styles.heroFoot}>
+            <Link href="/impact/restoration-revolution" className={styles.heroStory}>
+              <span className={styles.heroStoryLabel}>Jermaine Wong at The Restoration Revolution, London</span>
+              <span className="arrow-link" aria-hidden="true">Read the story</span>
+            </Link>
+            <p className={styles.heroCredit}>Photo: Becky Wood for SHiFT</p>
+          </div>
         </div>
       </section>
 
