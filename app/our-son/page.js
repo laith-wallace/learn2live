@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import Quote from '../../components/ui/Quote';
@@ -15,6 +16,19 @@ export const metadata = {
   alternates: { canonical: '/our-son' },
 };
 
+// Production stills, Ashley Bloom Photography. Web copies of picks from public/Our Son Photo Gallery.
+const STILLS = [
+  { src: '/images/our-son/our-son-embrace.jpg', width: 1800, height: 1200, alt: 'Two actors in a tight embrace on stage, one with his face pressed into the other’s shoulder' },
+  { src: '/images/our-son/our-son-argument.jpg', width: 1200, height: 1800, alt: 'A man in a hooded top speaks with open hands while another man stands close behind him' },
+  { src: '/images/our-son/our-son-face-off.jpg', width: 1800, height: 1200, alt: 'An older man and a younger man in a puffer jacket face each other across the stage' },
+  { src: '/images/our-son/our-son-monologue.jpg', width: 1800, height: 1200, alt: 'An actress in a pale blue T-shirt speaks alone in a spotlight' },
+  { src: '/images/our-son/our-son-comfort.jpg', width: 1200, height: 1800, alt: 'A man holds a crying woman on a sofa' },
+  { src: '/images/our-son/our-son-sofa-black-white.jpg', width: 1800, height: 1200, alt: 'Black and white photo of two men sitting side by side on a sofa, both looking down' },
+  { src: '/images/our-son/our-son-father-portrait.jpg', width: 1200, height: 1800, alt: 'A man in a green T-shirt stands still with his hands clasped, looking out at the audience' },
+  { src: '/images/our-son/our-son-stage-wide.jpg', width: 1800, height: 1200, alt: 'Wide view of the stage set with a sofa and coffee table, an audience member watching in the foreground' },
+  { src: '/images/our-son/our-son-q-and-a.jpg', width: 1800, height: 1200, alt: 'Jermaine Wong speaks to the audience after the performance while the cast sit behind him' },
+];
+
 export default function OurSonPage() {
   return (
     <>
@@ -29,9 +43,6 @@ export default function OurSonPage() {
       <section className="section" id="trailer" aria-label="Trailer">
         <div className="container">
           <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" />
-          <p className={s.note}>
-            <Tbc>Full-width production still to be supplied</Tbc>
-          </p>
         </div>
       </section>
 
@@ -68,7 +79,27 @@ export default function OurSonPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="why-title">
+      <section className="section" aria-labelledby="stage-title">
+        <div className="container">
+          <h2 id="stage-title" className="display-lg" style={{ marginBottom: 32 }}>Our Son on stage</h2>
+          <ul className={s.gallery}>
+            {STILLS.map((p) => (
+              <li key={p.src}>
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px"
+                />
+              </li>
+            ))}
+          </ul>
+          <p className={s.credit} style={{ marginTop: 16 }}>Photos: Ashley Bloom Photography.</p>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="why-title">
         <div className="container container--narrow">
           <h2 id="why-title" className="display-lg" style={{ marginBottom: 24 }}>Why it matters</h2>
           <div className="prose text-lg">
@@ -81,7 +112,7 @@ export default function OurSonPage() {
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="where-title">
+      <section className="section" aria-labelledby="where-title">
         <div className="container container--narrow">
           <h2 id="where-title" className="display-lg" style={{ marginBottom: 24 }}>Where it&apos;s performed</h2>
           <div className="prose">
@@ -99,14 +130,14 @@ export default function OurSonPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="say-title">
+      <section className="section section--surface" aria-labelledby="say-title">
         <div className="container container--narrow">
           <h2 id="say-title" className="display-lg" style={{ marginBottom: 32 }}>What audiences say</h2>
           <Quote {...QUOTES.markPrince} size="lg" />
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="teachers-title">
+      <section className="section" aria-labelledby="teachers-title">
         <div className="container container--narrow">
           <h2 id="teachers-title" className="display-lg" style={{ marginBottom: 24 }}>For teachers</h2>
           <div className="prose">

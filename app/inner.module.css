@@ -274,3 +274,21 @@
   .step > :last-child { grid-column: 2; }
   .cols { grid-template-columns: 1fr; }
 }
+
+/* Photo gallery: columns keep each photo's own shape (landscape and portrait mixed). */
+.gallery {
+  columns: 3 280px;
+  column-gap: 16px;
+}
+
+.gallery li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}

@@ -26,7 +26,8 @@ Set these in `lib/site.js`. Each one fills in on every page at once.
 
 ## 3. Theatre
 
-- Our Son: running time, number of actors, content guidance, the family's city or setting, a full-width production still, venues and dates, the teacher resource pack PDF
+- Our Son: running time, number of actors, content guidance, the family's city or setting, venues and dates, the teacher resource pack PDF
+- Our Son photos (Ashley Bloom Photography): confirm the photographer is happy with the credit line, and that every actor shown agreed to web use. Get written consent for anyone under 18.
 - My Name Is Trudy-Ann: planned year or season; year and permission for the Colin Burton quote
 
 ## 4. About and Speaking
