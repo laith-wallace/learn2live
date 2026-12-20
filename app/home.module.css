@@ -1,34 +1,120 @@
 /* ── Hero ──────────────────────────────────────── */
 .hero {
-  padding: calc(var(--nav-height) + clamp(40px, 6vw, 88px)) 0 clamp(56px, 7vw, 96px);
-}
-
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-
-.heroText { display: flex; flex-direction: column; gap: 28px; }
-
-.heroLede { color: var(--text-muted); max-width: 56ch; }
-
-.heroFigure { display: flex; flex-direction: column; gap: 10px; }
-
-.heroImage {
-  border-radius: var(--radius);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  padding-top: var(--nav-height);
+  background: var(--black);
   overflow: hidden;
-  aspect-ratio: 3 / 2;
 }
 
-.heroImage img {
-  width: 100%;
-  height: 100%;
+.heroPhoto {
+  z-index: -2;
   object-fit: cover;
+  object-position: 68% 30%;
 }
 
-.credit { font-size: 0.85rem; color: var(--text-muted); }
+/* Darken the left and bottom of the frame so the words sit on shadow.
+   Jermaine stays in the lit, right-hand side. */
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.78) 32%, rgb(10 10 10 / 0.25) 58%, rgb(10 10 10 / 0) 75%),
+    linear-gradient(0deg, rgb(10 10 10 / 0.85) 0%, rgb(10 10 10 / 0) 34%);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(40px, 7vh, 88px);
+  width: 100%;
+  padding-top: clamp(40px, 8vh, 96px);
+  padding-bottom: clamp(24px, 4vh, 40px);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 600px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heroHello { display: block; margin-bottom: 0.15em; }
+
+.heroLede {
+  color: var(--white);
+  opacity: 0.86;
+  max-width: 52ch;
+}
+
+.heroFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.heroStory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 44px;
+  color: var(--white);
+}
+
+.heroStoryLabel { font-size: 0.95rem; opacity: 0.86; }
+
+@media (hover: hover) and (pointer: fine) {
+  .heroStory:hover :global(.arrow-link) { gap: 12px; }
+  .heroStory:hover .heroStoryLabel { opacity: 1; }
+}
+
+.heroCredit { font-size: 0.8rem; color: var(--text-muted); }
+
+/* Tall or narrow screens (phones, tablets, portrait windows): Jermaine fills
+   the top of the frame and the words sit below him on the shaded floor. */
+@media (max-width: 1100px), (max-aspect-ratio: 5/4) {
+  .heroPhoto { object-position: 66% 0%; }
+  .heroShade {
+    background:
+      linear-gradient(0deg, rgb(10 10 10 / 1) 0%, rgb(10 10 10 / 0.94) 42%, rgb(10 10 10 / 0.35) 66%, rgb(10 10 10 / 0.1) 100%);
+  }
+  .heroInner { gap: 32px; }
+}
+
+/* Phones: the photo gets the top of the screen to itself, so the words
+   never cover Jermaine's face. They start where the photo fades out. */
+@media (max-width: 700px) {
+  .heroPhoto {
+    bottom: auto !important;
+    height: 62svh !important;
+    object-position: 70% 0%;
+  }
+  .heroShade {
+    bottom: auto;
+    height: 62svh;
+    background: linear-gradient(0deg, rgb(10 10 10 / 1) 0%, rgb(10 10 10 / 0.6) 22%, rgb(10 10 10 / 0) 45%);
+  }
+  .heroInner { padding-top: calc(62svh - var(--nav-height) - 96px); }
+  .heroFoot { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
 
 /* ── Audiences ─────────────────────────────────── */
 .audiences {
@@ -140,7 +226,7 @@
 
 /* ── Responsive ────────────────────────────────── */
 @media (max-width: 900px) {
-  .heroGrid, .split, .quotes { grid-template-columns: 1fr; }
+  .split, .quotes { grid-template-columns: 1fr; }
   .way { grid-template-columns: 1fr; gap: 10px; }
   .quoteStack { padding-left: 0; border-left: none; padding-top: 32px; border-top: 1px solid var(--border); }
 }
