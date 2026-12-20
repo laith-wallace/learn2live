@@ -1,0 +1,154 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.intro { color: var(--text-muted); }
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wide { grid-column: 1 / -1; }
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.optional { color: var(--text-muted); font-weight: 400; }
+
+.hint { font-size: 0.88rem; color: var(--text-muted); }
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+textarea.input { resize: vertical; min-height: 140px; line-height: 1.55; }
+
+select.input {
+  appearance: none;
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.input::placeholder { color: var(--text-dim); }
+
+@media (hover: hover) and (pointer: fine) {
+  .input:hover { border-color: var(--text-muted); }
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.inputError { border-color: var(--error); }
+
+.error {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--error);
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.small { font-size: 0.88rem; color: var(--text-muted); }
+
+.alert {
+  padding: 16px 20px;
+  border: 1px solid var(--error);
+  background: var(--error-dim);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+}
+
+.alert:focus { outline: 2px solid var(--error); outline-offset: 2px; }
+
+.alertTitle { font-weight: 600; margin-bottom: 8px; }
+
+.alertList { display: grid; gap: 6px; }
+
+.alertList a { color: var(--error); }
+
+.success {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-dim);
+  border-radius: var(--radius);
+}
+
+/* Focus moves here by script after a send; keep a ring for keyboard users only. */
+.successTitle:focus:not(:focus-visible) { outline: none; }
+
+.successBody {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+.successBody > * + * { margin-top: 12px; }
+
+/* Mailing list: one row, email + button, consent below */
+.compact { gap: 14px; }
+.compact .grid { grid-template-columns: 1fr; gap: 12px; }
+.compact .consent { font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}

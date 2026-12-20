@@ -1,0 +1,31 @@
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.list { display: grid; }
+
+.row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.row dt { color: var(--text-muted); }
+.row dd { color: var(--text-primary); }
+
+.row:last-child dd {
+  font-weight: 600;
+  color: var(--accent);
+}

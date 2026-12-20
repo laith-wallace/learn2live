@@ -1,0 +1,48 @@
+.band {
+  padding: var(--section-pad-y) 0;
+  background: var(--accent);
+  color: var(--black);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) auto;
+  gap: 32px;
+  align-items: end;
+}
+
+.text {
+  margin-top: 16px;
+  max-width: 60ch;
+  color: var(--black);
+  opacity: 0.85;
+}
+
+/* Buttons inverted for the yellow band */
+.band :global(.btn-primary) {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.band :global(.btn-ghost) {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.band :global(.tbc) {
+  color: var(--black);
+  background: rgba(10, 10, 10, 0.08);
+  border-color: rgba(10, 10, 10, 0.4);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .band :global(.btn-primary:hover) { background: var(--surface-3); border-color: var(--surface-3); }
+  .band :global(.btn-ghost:hover) { background: rgba(10, 10, 10, 0.08); color: var(--black); }
+}
+
+.band :global(:focus-visible) { outline-color: var(--black); }
+
+@media (max-width: 800px) {
+  .inner { grid-template-columns: 1fr; align-items: start; }
+}

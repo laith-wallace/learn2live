@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev     # next dev — local dev server
 npm run build   # next build — production build (run before declaring work done)
 npm run start   # next start — serve the production build
-npm run lint    # next lint
+npm run lint    # eslint . (flat config in eslint.config.mjs)
 ```
 
 There is **no test suite** configured. The global `CLAUDE.md` rule requiring Vitest tests for new API routes / server actions still applies — add `vitest` if you introduce testable server logic.
@@ -17,7 +17,7 @@ This is **JavaScript, not TypeScript** (no `tsconfig.json`). The global rule abo
 
 ## What this is
 
-A single Next.js 14 App Router marketing site for **Learn 2 Live Legacy**, an NGO delivering *The Forgiveness Framework* — a theatre-based youth resilience programme in South London. The site replaces a PDF proposal as the first-impression asset for funders, educators, and civic partners.
+A single Next.js 16 App Router marketing site for **Learn 2 Live Legacy**, an NGO delivering *The Forgiveness Framework* — a theatre-based youth resilience programme in South London. The site replaces a PDF proposal as the first-impression asset for funders, educators, and civic partners.
 
 `.brief.md` at the repo root is the canonical brief: scope, tone of voice, brand architecture, CRISP design priorities, and the asset manifest. **Read it before making content, scope, or design decisions** — especially anything touching copy, because the site's first-person voice must match the cadence of `public/forgiveness-framework-proposal.pdf`.
 
@@ -27,7 +27,7 @@ Brand architecture: **Learn 2 Live Legacy** (org) → **The Forgiveness Framewor
 
 ### Routing and composition
 
-- App Router, JavaScript files (`.js`), React 18.
+- App Router, JavaScript files (`.js`), React 19. Dynamic route `params` are Promises: `await params`.
 - Homepage `app/page.js` is a section-composition shell — it just stacks components from `components/sections/*` between `Navbar` and `Footer`. Each section is self-contained (its own folder + CSS Module).
 - Standalone routes (`app/about`, `app/the-framework`, `app/our-son`) render their own `Navbar`/`Footer` wrappers rather than using a shared layout-level nav. Keep this consistent when adding new pages.
 - `app/layout.js` defines fonts (Playfair Display + Inter via `next/font/google`), global metadata, viewport, and a single **JSON-LD `@graph`** that cross-references Organization, Person (Jermaine Wong), TheaterEvent (Our Son), CreativeWork (Forgiveness Framework), and WebSite. Updating one entity's `@id`/URL means updating the references in the graph too.
@@ -42,7 +42,7 @@ Brand architecture: **Learn 2 Live Legacy** (org) → **The Forgiveness Framewor
 
 ### Contact form — the only server logic
 
-`app/actions/contact.js` is the single server action, wired to the form in `components/sections/GetInvolved/GetInvolved.js` via `useFormState` / `useFormStatus`.
+`app/actions/contact.js` is the single server action, shared by every form through `components/forms/EnquiryForm.js` (schemas in `lib/forms.js`), via `useActionState` / `useFormStatus`.
 
 Defences:
 - Server-side validation (name/org/email/message with length caps).

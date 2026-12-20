@@ -1,171 +1,75 @@
 'use server';
 
 /**
- * Contact form server action.
+ * One server action for every form on the site:
+ * book, partner, interest (My Name Is Trudy-Ann) and mailing.
  *
- * Validates input server-side, rate-limits by IP (in-memory — swap to
- * Upstash/Redis for multi-instance deploys), and forwards to Resend if
- * RESEND_API_KEY and CONTACT_EMAIL_TO are set. If those env vars are
- * missing the action logs the submission and still returns success so
- * the form works in development.
+ * Defences: schema validation (lib/forms.js), consent required,
+ * honeypot field "website", in-memory rate limit (5 per IP per 15 min).
+ * The rate limit does not survive multi-instance deploys: swap to
+ * Upstash/Redis if the site scales beyond one instance.
  *
- * Required env vars for production email delivery:
- *   RESEND_API_KEY       — API key from https://resend.com
- *   CONTACT_EMAIL_TO     — destination address (e.g. jermaine@…)
- *   CONTACT_EMAIL_FROM   — verified sender (e.g. no-reply@learn2livelegacy.org)
+ * Delivery via the Resend REST API. Env vars:
+ *   RESEND_API_KEY, CONTACT_EMAIL_TO, CONTACT_EMAIL_FROM
+ *
+ * In development, missing env vars log the submission and return
+ * success so the form can be tested. In production they return a
+ * SEND_FAILED error, so a visitor is never told a message arrived
+ * when it did not.
  */
 
 import { headers } from 'next/headers';
+import { FORMS, validateSubmission, labelFor } from '../../lib/forms';
 
-// ─── In-memory rate limiter ───────────────────────────────
-// Per CLAUDE.md: auth endpoints need rate limiting. Contact forms
-// are not auth but are a common spam vector — same rule applies.
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-const RATE_LIMIT_MAX = 5;                    // 5 submissions per window per IP
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
 const rateLimitStore = new Map();
 
 function checkRateLimit(ip) {
   const now = Date.now();
   const record = rateLimitStore.get(ip);
-
   if (!record || now - record.firstAttempt > RATE_LIMIT_WINDOW_MS) {
     rateLimitStore.set(ip, { firstAttempt: now, count: 1 });
-    return { allowed: true, remaining: RATE_LIMIT_MAX - 1 };
+    return true;
   }
-
-  if (record.count >= RATE_LIMIT_MAX) {
-    return { allowed: false, remaining: 0 };
-  }
-
+  if (record.count >= RATE_LIMIT_MAX) return false;
   record.count += 1;
-  return { allowed: true, remaining: RATE_LIMIT_MAX - record.count };
+  return true;
 }
 
-// ─── Validation ───────────────────────────────────────────
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const NAME_MAX = 120;
-const ORG_MAX = 200;
-const MESSAGE_MAX = 5000;
-const META_MAX = 500;
-const VALID_TOPICS = ['general', 'funding', 'keynote'];
+function buildEmail(formType, values) {
+  const form = FORMS[formType];
+  const lines = form.fields
+    .filter((f) => values[f.name])
+    .map((f) => {
+      const value = f.type === 'select' ? labelFor(formType, f.name, values[f.name]) : values[f.name];
+      return `${f.label}:\n${value}\n`;
+    });
+  lines.push('Consent: given');
 
-function validate(data) {
-  const errors = {};
-
-  const name = (data.name || '').trim();
-  const organisation = (data.organisation || '').trim();
-  const email = (data.email || '').trim().toLowerCase();
-  const message = (data.message || '').trim();
-  const honeypot = (data.website || '').trim(); // hidden field
-
-  // Topic routing — defaults to general for the homepage contact form.
-  let topic = (data.topic || 'general').trim().toLowerCase();
-  if (!VALID_TOPICS.includes(topic)) topic = 'general';
-
-  // Optional funder/keynote context fields. Capped at META_MAX each so a
-  // bot can't stuff the email body via these fields.
-  const fundingAmount = (data.fundingAmount || '').trim().slice(0, META_MAX);
-  const fundingTimeline = (data.fundingTimeline || '').trim().slice(0, META_MAX);
-  const eventDate = (data.eventDate || '').trim().slice(0, META_MAX);
-  const eventAudience = (data.eventAudience || '').trim().slice(0, META_MAX);
-
-  if (honeypot) {
-    // Bot filled the honeypot — silently discard but return success
-    return { errors, cleaned: null, isBot: true };
-  }
-
-  if (!name) errors.name = 'Name is required';
-  else if (name.length > NAME_MAX) errors.name = `Name must be under ${NAME_MAX} characters`;
-
-  if (organisation && organisation.length > ORG_MAX) {
-    errors.organisation = `Organisation must be under ${ORG_MAX} characters`;
-  }
-
-  if (!email) errors.email = 'Email is required';
-  else if (!EMAIL_REGEX.test(email)) errors.email = 'Please enter a valid email address';
-  else if (email.length > 320) errors.email = 'Email address too long';
-
-  if (!message) errors.message = 'Message is required';
-  else if (message.length > MESSAGE_MAX) errors.message = `Message must be under ${MESSAGE_MAX} characters`;
-
+  const who = values.name || values.email;
+  const org = values.organisation ? ` (${values.organisation})` : '';
   return {
-    errors,
-    cleaned: {
-      name,
-      organisation,
-      email,
-      message,
-      topic,
-      fundingAmount,
-      fundingTimeline,
-      eventDate,
-      eventAudience,
-    },
-    isBot: false,
+    subject: `[${form.subject}] ${who}${org}`,
+    text: lines.join('\n'),
   };
 }
 
-const TOPIC_LABELS = {
-  general: 'Contact',
-  funding: 'Funding enquiry',
-  keynote: 'Keynote booking',
-};
-
-// ─── Email delivery (Resend REST API, no SDK) ─────────────
-async function sendEmail(cleaned) {
-  const {
-    name,
-    organisation,
-    email,
-    message,
-    topic,
-    fundingAmount,
-    fundingTimeline,
-    eventDate,
-    eventAudience,
-  } = cleaned;
-
+async function sendEmail(formType, values) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_EMAIL_TO;
   const from = process.env.CONTACT_EMAIL_FROM;
 
   if (!apiKey || !to || !from) {
-    // Dev/preview environment — log instead of send.
-    console.info('[contact] Email env vars not set. Submission:', {
-      topic,
-      name,
-      organisation,
-      email,
-      messagePreview: message.slice(0, 80),
-    });
-    return { delivered: false, reason: 'dev-mode' };
+    if (process.env.NODE_ENV === 'production') {
+      console.error('[contact] Email env vars missing in production. Submission not delivered.', { formType });
+      return false;
+    }
+    console.info('[contact] Dev mode, email not sent:', { formType, ...values });
+    return true;
   }
 
-  const topicLabel = TOPIC_LABELS[topic] || TOPIC_LABELS.general;
-  const subject = `[${topicLabel}] ${name}${organisation ? ` (${organisation})` : ''}`;
-
-  // Build topic-specific metadata lines. Omitted when empty so the email
-  // body doesn't fill up with placeholder "—" rows.
-  const metaLines = [];
-  if (topic === 'funding') {
-    if (fundingAmount) metaLines.push(`Amount bracket:  ${fundingAmount}`);
-    if (fundingTimeline) metaLines.push(`Timeline:        ${fundingTimeline}`);
-  }
-  if (topic === 'keynote') {
-    if (eventDate) metaLines.push(`Event date:      ${eventDate}`);
-    if (eventAudience) metaLines.push(`Audience:        ${eventAudience}`);
-  }
-
-  const text = [
-    `Topic:        ${topicLabel}`,
-    `From:         ${name}`,
-    `Organisation: ${organisation || '—'}`,
-    `Email:        ${email}`,
-    ...metaLines,
-    '',
-    '— Message —',
-    message,
-  ].join('\n');
+  const { subject, text } = buildEmail(formType, values);
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -173,84 +77,76 @@ async function sendEmail(cleaned) {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      from,
-      to,
-      reply_to: email,
-      subject,
-      text,
-    }),
+    body: JSON.stringify({ from, to, reply_to: values.email, subject, text }),
   });
 
   if (!res.ok) {
-    // Log server-side only. Per CLAUDE.md, do not leak internals to the client.
-    const errBody = await res.text().catch(() => '');
-    console.error('[contact] Resend error:', res.status, errBody);
-    return { delivered: false, reason: 'provider-error' };
+    const body = await res.text().catch(() => '');
+    console.error('[contact] Resend error:', res.status, body);
+    return false;
   }
-
-  return { delivered: true };
+  return true;
 }
 
-// ─── Public action ────────────────────────────────────────
-export async function submitContactForm(_prevState, formData) {
+/** What the person typed, for known fields only and capped, so a failed send can refill the form. */
+function echoValues(formType, formData) {
+  const form = FORMS[formType];
+  if (!form) return {};
+  const out = {};
+  for (const field of form.fields) {
+    const v = formData.get(field.name);
+    if (typeof v === 'string') out[field.name] = v.slice(0, field.max || 5000);
+  }
+  return out;
+}
+
+export async function submitForm(prevState, formData) {
+  const attempt = (prevState?.attempt || 0) + 1;
+  const formType = String(formData.get('formType') || '');
+
   try {
-    // Get IP — falls back to a constant in dev so rate limit still works.
-    // The headers helper is async in Next.js 15+, hence the await.
+    if (!FORMS[formType]) {
+      return { ok: false, code: 'INVALID', attempt };
+    }
+
+    // Honeypot: bots fill the hidden "website" field. Pretend success.
+    if (String(formData.get('website') || '').trim()) {
+      return { ok: true, attempt };
+    }
+
+    const raw = Object.fromEntries(formData.entries());
+    const { errors, values } = validateSubmission(formType, raw);
+    const consent = raw.consent === 'yes';
+
+    if (Object.keys(errors).length > 0) {
+      return { ok: false, code: 'VALIDATION', errors, values, consent, attempt };
+    }
+
     const hdrs = await headers();
     const ip =
-      hdrs.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      hdrs.get('x-forwarded-for')?.split(',')[0].trim() ||
       hdrs.get('x-real-ip') ||
       'unknown';
 
-    const { allowed } = checkRateLimit(ip);
-    if (!allowed) {
-      return {
-        ok: false,
-        code: 'RATE_LIMITED',
-        message: 'Too many submissions. Please try again in a few minutes.',
-      };
+    if (!checkRateLimit(ip)) {
+      return { ok: false, code: 'RATE_LIMITED', values, consent, attempt };
     }
 
-    const data = {
-      name: formData.get('name'),
-      organisation: formData.get('organisation'),
-      email: formData.get('email'),
-      message: formData.get('message'),
-      website: formData.get('website'), // honeypot
-      topic: formData.get('topic'),
-      fundingAmount: formData.get('fundingAmount'),
-      fundingTimeline: formData.get('fundingTimeline'),
-      eventDate: formData.get('eventDate'),
-      eventAudience: formData.get('eventAudience'),
-    };
-
-    const { errors, cleaned, isBot } = validate(data);
-
-    if (isBot) {
-      // Pretend success so the bot doesn't retry
-      return { ok: true };
+    const delivered = await sendEmail(formType, values);
+    if (!delivered) {
+      return { ok: false, code: 'SEND_FAILED', values, consent, attempt };
     }
 
-    if (Object.keys(errors).length > 0) {
-      return {
-        ok: false,
-        code: 'VALIDATION',
-        message: 'Please check the form for errors.',
-        errors,
-      };
-    }
-
-    await sendEmail(cleaned);
-
-    return { ok: true };
+    return { ok: true, attempt };
   } catch (err) {
-    // Never leak internals (CLAUDE.md §Security §Error responses)
+    // Log the detail on the server; send the client a code only.
     console.error('[contact] Unexpected error:', err);
     return {
       ok: false,
-      code: 'INTERNAL',
-      message: 'Something went wrong. Please try again or email directly.',
+      code: 'SEND_FAILED',
+      values: echoValues(formType, formData),
+      consent: formData.get('consent') === 'yes',
+      attempt,
     };
   }
 }
