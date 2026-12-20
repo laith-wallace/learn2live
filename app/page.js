@@ -50,7 +50,7 @@ export default function Home() {
       {/* Hero: full-screen photo, words on the dark side of the frame */}
       <section className={styles.hero} aria-labelledby="hero-title">
         <Image
-          src="/images/jermaine-restoration-revolution-hero.jpg"
+          src="/jermaine-wong-hero.webp"
           alt="Jermaine Wong, microphone in hand, speaking to an audience at The Restoration Revolution in London"
           fill
           priority
