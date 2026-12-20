@@ -122,7 +122,7 @@ export async function submitForm(prevState, formData) {
       return { ok: false, code: 'VALIDATION', errors, values, consent, attempt };
     }
 
-    const hdrs = headers();
+    const hdrs = await headers();
     const ip =
       hdrs.get('x-forwarded-for')?.split(',')[0].trim() ||
       hdrs.get('x-real-ip') ||

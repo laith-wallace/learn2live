@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { useFormStatus } from 'react-dom';
 import Link from 'next/link';
 import { submitForm } from '../../app/actions/contact';
 import { FORMS } from '../../lib/forms';
@@ -52,6 +52,10 @@ function ContactFallback() {
  *   presetFromQuery  field name to prefill from ?<field>=<value> in the URL
  *   compact       single-row layout (mailing list)
  */
+const subscribeToNothing = () => () => {};
+const readSearch = () => window.location.search;
+const readNoSearch = () => '';
+
 export default function EnquiryForm({
   formType,
   id,
@@ -62,20 +66,20 @@ export default function EnquiryForm({
   intro,
 }) {
   const form = FORMS[formType];
-  const [state, formAction] = useFormState(submitForm, INITIAL);
-  const [preset, setPreset] = useState({});
+  const [state, formAction] = useActionState(submitForm, INITIAL);
   const summaryRef = useRef(null);
   const successRef = useRef(null);
 
-  // Prefill a select from the query string, e.g. /book?enquiry=steps-coaching
-  useEffect(() => {
-    if (!presetFromQuery) return;
-    const value = new URLSearchParams(window.location.search).get(presetFromQuery);
+  // Prefill a select from the query string, e.g. /book?enquiry=steps-coaching.
+  // The server snapshot is empty, so the first client render matches the HTML;
+  // the form then remounts (see its key) with the preset filled in.
+  const search = useSyncExternalStore(subscribeToNothing, readSearch, readNoSearch);
+  const preset = useMemo(() => {
+    if (!presetFromQuery || !search) return {};
+    const value = new URLSearchParams(search).get(presetFromQuery);
     const field = form.fields.find((f) => f.name === presetFromQuery);
-    if (value && field?.options?.some((o) => o.value === value)) {
-      setPreset({ [presetFromQuery]: value });
-    }
-  }, [presetFromQuery, form.fields]);
+    return value && field?.options?.some((o) => o.value === value) ? { [presetFromQuery]: value } : {};
+  }, [search, presetFromQuery, form.fields]);
 
   useEffect(() => {
     if (state.ok === true) successRef.current?.focus();

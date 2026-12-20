@@ -16,8 +16,9 @@ export function generateStaticParams() {
   return PROGRAMMES.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const p = getProgramme(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const p = getProgramme(slug);
   if (!p) return {};
   return {
     title: p.seo.title,
@@ -31,8 +32,9 @@ export function generateMetadata({ params }) {
  * who reads one can read them all: header + quick facts, what changes,
  * how it runs, extras, then booking with proof beside it.
  */
-export default function ProgrammePage({ params }) {
-  const p = getProgramme(params.slug);
+export default async function ProgrammePage({ params }) {
+  const { slug } = await params;
+  const p = getProgramme(slug);
   if (!p) notFound();
 
   const study = getCaseStudy(p.caseStudy);

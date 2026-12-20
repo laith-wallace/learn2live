@@ -25,11 +25,14 @@ export default function Navbar() {
   const toggleRef = useRef(null);
   const menuButtonRef = useRef(null);
 
-  // Close everything when the route changes.
-  useEffect(() => {
+  // Close everything when the route changes (adjust state during render,
+  // as React recommends, so there is no extra render pass).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setMenuOpen(false);
     setDropdownOpen(false);
-  }, [pathname]);
+  }
 
   // Escape closes the dropdown and the drawer.
   useEffect(() => {
