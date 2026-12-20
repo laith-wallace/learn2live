@@ -12,7 +12,7 @@
 .heroPhoto {
   z-index: -2;
   object-fit: cover;
-  object-position: 68% 30%;
+  object-position: 60% 25%;
 }
 
 /* Darken the left and bottom of the frame so the words sit on shadow.
