@@ -1,0 +1,276 @@
+/* Shared layout for inner pages. One system: rules, rows, a side column. */
+
+/* Main column + side column (proof next to booking buttons) */
+.withAside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+}
+
+.block + .block { margin-top: clamp(40px, 5vw, 64px); }
+
+.block > h2 { margin-bottom: 20px; }
+
+/* Ruled list of steps or items: title left, text right */
+.rows { border-top: 1px solid var(--border-strong); }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2.4fr);
+  gap: 8px 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rowTitle {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rowBody { color: var(--text-muted); }
+
+.rowPrice {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Numbered steps: only for things that happen in order */
+.steps { counter-reset: step; border-top: 1px solid var(--border-strong); }
+
+.step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 48px minmax(140px, 1fr) minmax(0, 2.4fr);
+  gap: 8px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step::before {
+  content: counter(step);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+/* Proof panel beside a booking button */
+.proof {
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.proofTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.bookBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bookBox :global(.btn-primary),
+.bookBox :global(.btn-ghost) { width: 100%; }
+
+.muted { color: var(--text-muted); }
+
+.note {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Comparison table */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.table caption { text-align: left; }
+
+.table th,
+.table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--surface);
+}
+
+.table thead th a { color: var(--text-primary); }
+
+.table tbody th {
+  font-weight: 500;
+  color: var(--text-muted);
+  width: 160px;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* One price style for the whole site: display face, accent colour. */
+.table .priceCell,
+.priceRow td {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.table tbody tr:last-child th { border-bottom: none; }
+
+/* Two-column text */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* Figure with photo credit */
+.figure { display: flex; flex-direction: column; gap: 10px; }
+
+.figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.credit { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Card grid for case studies on inner pages */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Quotes stacked in a column */
+.quoteList {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.quoteList > * + * {
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+/* FAQ */
+.faq { border-top: 1px solid var(--border-strong); }
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--accent);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.faq details[open] summary::after { transform: rotate(45deg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover { color: var(--accent); }
+}
+
+.faqBody {
+  padding: 0 0 24px;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.faqBody > * + * { margin-top: 12px; }
+
+.faqBody ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
+
+/* Phones: a table becomes one stacked block per row, each cell labelled. */
+@media (max-width: 700px) {
+  .tableWrap:has(.stackTable) { overflow-x: visible; border: none; }
+  .stackTable { min-width: 0; }
+  .stackTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stackTable,
+  .stackTable tbody,
+  .stackTable tr,
+  .stackTable th,
+  .stackTable td { display: block; width: auto; }
+  .stackTable tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stackTable tbody th,
+  .stackTable td { padding: 6px 0; border: none; }
+  .stackTable tbody th {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+  .stackTable td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+}
+
+@media (max-width: 960px) {
+  .withAside { grid-template-columns: 1fr; }
+  .aside { position: static; }
+}
+
+@media (max-width: 700px) {
+  .row { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 40px 1fr; }
+  .step > :last-child { grid-column: 2; }
+  .cols { grid-template-columns: 1fr; }
+}

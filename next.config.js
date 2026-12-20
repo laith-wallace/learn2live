@@ -19,7 +19,7 @@ const nextConfig = {
 
   async headers() {
     const securityHeaders = [
-      // HSTS — force HTTPS for 2 years, include subdomains, allow preload
+      // HSTS - force HTTPS for 2 years, include subdomains, allow preload
       {
         key: 'Strict-Transport-Security',
         value: 'max-age=63072000; includeSubDomains; preload',
@@ -28,8 +28,6 @@ const nextConfig = {
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       // Clickjacking protection
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-      // Legacy XSS filter (modern browsers ignore, but harmless)
-      { key: 'X-XSS-Protection', value: '1; mode=block' },
       // Referrer policy
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       // Restrict browser features
@@ -70,24 +68,20 @@ const nextConfig = {
   },
 
   // Redirect common misspellings and legacy paths
+  // Old URLs keep working after the December 2026 rebuild.
   async redirects() {
-    return [
-      {
-        source: '/The%20Forgiveness%20Framework%20Proposal.pdf',
-        destination: '/forgiveness-framework-proposal.pdf',
-        permanent: true,
-      },
-      {
-        source: '/framework',
-        destination: '/the-framework',
-        permanent: true,
-      },
-      {
-        source: '/our-son.html',
-        destination: '/our-son',
-        permanent: true,
-      },
+    const moved = [
+      ['/fund', '/partner-with-us'],
+      ['/keynote', '/speaking'],
+      ['/the-framework', '/programmes'],
+      ['/framework', '/programmes'],
+      ['/programmes/spoken-word', '/programmes/the-programme'],
+      ['/programmes/filmmaking', '/programmes/the-full-framework'],
+      ['/our-son.html', '/our-son'],
+      ['/contact', '/book'],
+      ['/faqs', '/safeguarding-and-faqs'],
     ];
+    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
 };
 

@@ -1,103 +1,211 @@
 import Link from 'next/link';
-import Navbar from '../../components/Navbar/Navbar';
-import Footer from '../../components/Footer/Footer';
-import SectionHeader from '../../components/shared/SectionHeader/SectionHeader';
-import TripleCTA from '../../components/shared/TripleCTA/TripleCTA';
-import styles from './programmes.module.css';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://learn2livelegacy.org';
+import PageHeader from '../../components/ui/PageHeader';
+import CtaBand from '../../components/ui/CtaBand';
+import Tbc from '../../components/ui/Tbc';
+import { PROGRAMMES } from '../../lib/programmes';
+import s from '../inner.module.css';
 
 export const metadata = {
-  title: 'Programmes — Spoken Word, Filmmaking & Keynote Speaking',
+  title: 'Programmes for schools · Learn 2 Live Legacy',
   description:
-    'Three pathways into the Forgiveness Framework: Spoken Word, Filmmaking, and Keynote Speaking. Structured creative interventions built from lived experience.',
+    'The Encounter, The Programme and The Full Framework: theatre-led programmes on conflict, identity and forgiveness for ages 13 and up.',
   alternates: { canonical: '/programmes' },
-  openGraph: {
-    title: 'Programmes | Learn 2 Live Legacy',
-    description:
-      'Three doors into the same framework — Spoken Word, Filmmaking, and Keynote Speaking.',
-    url: `${BASE_URL}/programmes`,
-    type: 'website',
-  },
 };
 
-const PATHWAYS = [
+const COMPARE = [
   {
-    eyebrow: 'Programme',
-    title: 'Spoken Word',
-    body: 'A structured creative intervention that transforms lived experience into voice and agency. Participants are given space to articulate what is often left unspoken — and to deliver it on their terms.',
-    cta: 'View programme',
-    href: '/programmes/spoken-word',
+    label: 'Best for',
+    values: [
+      'Opening the conversation with a year group',
+      'Changing habits in a core group',
+      'Changing culture across a school or community',
+    ],
+  },
+  { label: 'Length', values: ['One day', 'Six sessions', <Tbc key="t">One term</Tbc>] },
+  {
+    label: 'Includes',
+    values: [
+      'Performance of Our Son, Q&A, workshop',
+      'STEPS, the Seven Levels, drama and spoken word',
+      'Everything in The Programme, plus a whole-school performance, a film made by young people and a staff session',
+    ],
   },
   {
-    eyebrow: 'Programme',
-    title: 'Filmmaking',
-    body: 'A cinematic pathway where young people develop, write, shoot, and present their own stories. The film becomes both an outcome and a vehicle for the conversation that needs to happen next.',
-    cta: 'View programme',
-    href: '/programmes/filmmaking',
+    label: 'Public moment',
+    values: ['Q&A with the audience', 'A spoken word showcase', 'A film premiere with live spoken word'],
   },
+  { label: 'Price from', values: PROGRAMMES.map((p) => p.priceFrom) },
+];
+
+const ALSO = [
+  { title: 'A second core group for The Full Framework', price: '£4,000' },
+  { title: 'A Year 6 to Year 7 transition programme for primary schools, for up to 30 pupils', price: '£3,000 per school' },
   {
-    eyebrow: 'Speaking',
-    title: 'Keynote Speaking',
-    body: 'Experiences that shift thinking, challenge assumptions and open dialogue. Jermaine speaks to schools, civic events, cultural institutions and professional audiences who need to hear this work framed honestly.',
-    cta: 'Book Jermaine',
-    href: '/keynote',
+    title: 'A speaking tour for trusts, with up to two assemblies and a staff session in each school',
+    price: '£750 per school, or £550 each when two nearby schools share a day',
   },
+  { title: 'Independent external evaluation', price: 'Priced on request' },
+];
+
+const STEPS = [
+  ['Stop', 'Notice what’s happening in your body before you act.'],
+  ['Think', 'Ask what will happen next if you react.'],
+  ['Examine', 'Look at what’s really hurting underneath the anger.'],
+  ['Put it down', 'Choose not to carry the harm forward.'],
+  ['Start again', 'Take the next step as the person you want to be.'],
 ];
 
 export default function ProgrammesPage() {
   return (
     <>
-      <Navbar />
-      <main id="main" className={styles.page}>
-        <section className={`section section--dark ${styles.hero}`}>
-          <div className="container">
-            <div className={styles.heroInner}>
-              <div className="eyebrow">Programmes</div>
-              <h1 className={`display-xl ${styles.heroHeadline}`}>
-                Three doors into the<br />
-                <em>same framework.</em>
-              </h1>
-              {/* DRAFT — JW to approve */}
-              <p className={`text-lg ${styles.heroSub}`}>
-                Every pathway leads to the same place: a young person finding their
-                own voice, their own position, and their own sense of what happens
-                next. The door you walk through depends on what you are carrying,
-                and what you want to make.
+      <PageHeader
+        title="Programmes"
+        lede="Every Learn 2 Live Legacy programme starts from the same place: young people already carry more than we see. Our work gives them a story to see it in, a language to talk about it, and a practised choice for the moment conflict happens."
+      >
+        <Link href="/book" className="btn-primary">Book a programme</Link>
+        <a href="#compare" className="btn-ghost">Compare the programmes</a>
+      </PageHeader>
+
+      <section className="section" id="compare" aria-labelledby="compare-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="compare-title" className="display-lg">Choose the depth that fits your setting</h2>
+            <p>
+              Each programme can be adapted for mainstream schools, alternative provision, pupil referral units,
+              youth services and community groups.
+            </p>
+          </div>
+
+          <div className={s.tableWrap} tabIndex={0} role="region" aria-labelledby="compare-title">
+            <table className={`${s.table} ${s.stackTable}`}>
+              <caption className="sr-only">The three programmes compared</caption>
+              <thead>
+                <tr>
+                  <td />
+                  {PROGRAMMES.map((p) => (
+                    <th key={p.slug} scope="col">
+                      <Link href={`/programmes/${p.slug}`} className="inline-link">{p.name}</Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map((row) => (
+                  <tr key={row.label} className={row.label === 'Price from' ? s.priceRow : undefined}>
+                    <th scope="row">{row.label}</th>
+                    {row.values.map((v, i) => (
+                      <td key={i} data-label={PROGRAMMES[i].name}>{v}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={s.note}>
+            Not sure which fits? <Link href="/book?enquiry=not-sure" className="inline-link">Talk to us</Link> and
+            we&apos;ll recommend one honestly, even if it&apos;s the smallest.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="also-title">
+        <div className="container">
+          <div className={s.block}>
+            <h2 id="also-title" className="display-md">Also available</h2>
+            <ul className={s.rows}>
+              {ALSO.map((a) => (
+                <li key={a.title} className={s.row}>
+                  <span className={s.rowBody}>{a.title}</span>
+                  <span className={s.rowPrice} style={{ marginTop: 0 }}>{a.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={s.block}>
+            <h2 className="display-md">For youth clubs, churches and community groups: spoken word on its own</h2>
+            <p className={s.muted}>Two shorter offers, with no performance of Our Son.</p>
+            <ul className={s.rows} style={{ marginTop: 20 }}>
+              <li className={s.row}>
+                <span className={s.rowTitle}>Spoken word showcase</span>
+                <div>
+                  <p className={s.rowBody}>
+                    For young people who already have work, or who write it with their own youth workers. Jermaine
+                    runs a coaching and rehearsal session, then hosts the showcase evening: he opens with his own
+                    piece, introduces each young person and closes with a reflection. Certificates included.
+                  </p>
+                  <p className={s.rowPrice}>£1,350</p>
+                </div>
+              </li>
+              <li className={s.row}>
+                <span className={s.rowTitle}>Write and perform</span>
+                <div>
+                  <p className={s.rowBody}>
+                    Three sessions take young people from a blank page to a finished spoken word piece, exploring
+                    identity, pride, conflict and who they want to become, followed by the hosted showcase evening.
+                  </p>
+                  <p className={s.rowPrice}>£2,500</p>
+                </div>
+              </li>
+            </ul>
+            <p className={s.note}>
+              You provide the venue, a microphone and the audience, and handle consent for the young people
+              performing and for any photography.
+            </p>
+          </div>
+
+          <div className={s.block} id="steps-coaching">
+            <h2 className="display-md">
+              Coming in <Tbc>term</Tbc>: STEPS Coaching
+            </h2>
+            <div className="prose">
+              <p>
+                A seven-week, coaching-led programme for small groups, with no stage and no audience: one week for
+                each of the Seven Levels. Each weekly session pairs coaching and reflection on that Level and on
+                STEPS with active storytelling, communication and drama, and young people hear from others with
+                lived experience.
+              </p>
+              <p>
+                Built for settings where trust needs time: alternative provision, youth services, and young people
+                who aren’t ready to be seen. Settings that want to go deeper can extend it to 12 weeks, with five
+                more sessions on putting STEPS into practice and each young person telling their own story.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section className={`section section--surface ${styles.block}`}>
-          <div className="container">
-            <SectionHeader
-              eyebrow="Pathways into the work"
-              headline="Choose your door."
-              subhead="Each programme is a different route into the Forgiveness Framework. The structure is consistent across all three — the medium is what changes."
-            />
-            <div className={styles.pathwayGrid}>
-              {PATHWAYS.map((p) => (
-                <Link key={p.title} href={p.href} className={styles.pathwayCard}>
-                  <div className={`text-xs ${styles.pathwayEyebrow}`}>{p.eyebrow}</div>
-                  <h2 className={styles.pathwayTitle}>{p.title}</h2>
-                  <p className={styles.pathwayBody}>{p.body}</p>
-                  <span className={styles.pathwayCta}>
-                    {p.cta} <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              ))}
+            <div className="btn-row" style={{ marginTop: 24 }}>
+              <Link href="/book?enquiry=steps-coaching#enquiry" className="btn-ghost">
+                Register your interest in STEPS Coaching
+              </Link>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <TripleCTA
-          eyebrow="Bring a programme to your organisation"
-          headline="Funded by a borough. Commissioned by a school. Booked by a conference."
-          intro="Whatever the context, the route in is the same — start a conversation below."
-        />
-      </main>
-      <Footer />
+      <section className="section" aria-labelledby="steps-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="steps-title" className="display-lg">At the heart of every programme: STEPS</h2>
+            <p className="text-lg">
+              When conflict hits, there is a second before the reaction. STEPS gives young people and staff a shared
+              language for that second.
+            </p>
+          </div>
+          <ol className={s.steps}>
+            {STEPS.map(([title, body]) => (
+              <li key={title} className={s.step}>
+                <span className={s.rowTitle}>{title}</span>
+                <span className={s.rowBody}>{body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Bring the work to your young people."
+        text="Tell us about your setting and we'll recommend the programme that fits, with dates and a clear plan."
+      >
+        <Link href="/book" className="btn-primary">Book a programme</Link>
+      </CtaBand>
     </>
   );
 }

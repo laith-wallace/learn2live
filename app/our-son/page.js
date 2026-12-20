@@ -1,178 +1,133 @@
 import Link from 'next/link';
-import Navbar from '../../components/Navbar/Navbar';
-import Footer from '../../components/Footer/Footer';
-import SectionHeader from '../../components/shared/SectionHeader/SectionHeader';
+import PageHeader from '../../components/ui/PageHeader';
+import Quote from '../../components/ui/Quote';
+import CtaBand from '../../components/ui/CtaBand';
+import Tbc from '../../components/ui/Tbc';
 import YouTubeFacade from '../../components/shared/YouTubeFacade/YouTubeFacade';
-import TripleCTA from '../../components/shared/TripleCTA/TripleCTA';
-import styles from './our-son.module.css';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://learn2livelegacy.org';
+import { SITE } from '../../lib/site';
+import { QUOTES } from '../../lib/quotes';
+import s from '../inner.module.css';
 
 export const metadata = {
-  title: 'Our Son — Award-Winning Theatrical Production by Jermaine Wong',
+  title: 'Our Son · A play by Jermaine Wong',
   description:
-    'Our Son is a one-hour, award-winning theatrical production by Jermaine Wong. It anchors the Forgiveness Framework by placing audiences inside the consequence of unforgiveness.',
+    'A play about fathers, sons and the truth between them. Touring to schools, theatres and community venues, with Q&A and workshops.',
   alternates: { canonical: '/our-son' },
-  openGraph: {
-    title: 'Our Son — Award-Winning Theatrical Production by Jermaine Wong',
-    description:
-      'A one-hour, award-winning theatrical production that makes the case for forgiveness by showing what happens when it is absent.',
-    url: `${BASE_URL}/our-son`,
-    type: 'article',
-  },
 };
 
 export default function OurSonPage() {
-  const pageJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'TheaterEvent',
-    name: 'Our Son',
-    description:
-      'An award-winning, one-hour theatrical production that anchors the Forgiveness Framework by placing audiences inside the consequence of unforgiveness.',
-    performer: { '@type': 'Person', name: 'Jermaine Wong' },
-    organizer: { '@type': 'Organization', name: 'Learn 2 Live Legacy' },
-    location: {
-      '@type': 'Place',
-      name: 'Brixton House',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Brixton',
-        addressRegion: 'London',
-        addressCountry: 'GB',
-      },
-    },
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      url: `${BASE_URL}/fund`,
-    },
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
-      />
-      <Navbar />
-      <main id="main" className={styles.page}>
-        {/* ── Hero + flagship video ───────────────── */}
-        <section className={`section section--dark ${styles.hero}`}>
-          <div className="container">
-            <nav aria-label="Breadcrumb">
-              <ol className={styles.breadcrumb}>
-                <li><Link href="/">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page">Our Son</li>
-              </ol>
-            </nav>
+      <PageHeader
+        title="Our Son"
+        lede="A play about fathers, sons, and the truth that waits between them."
+      >
+        <Link href="/book?enquiry=our-son#enquiry" className="btn-primary">Book a performance</Link>
+        <a href="#trailer" className="btn-ghost">Watch the trailer</a>
+      </PageHeader>
 
-            <div className={styles.heroInner}>
-              <div className="eyebrow">Our Son</div>
-              <h1 className={`display-xl ${styles.heroHeadline}`}>
-                The production that <em>opens the door.</em>
-              </h1>
-              <p className={`text-lg ${styles.heroSub}`}>
-                Before anyone can engage with the framework, they have to feel
-                it. <em>Our Son</em> is a one-hour, award-winning theatrical
-                production that puts the audience inside the consequence of
-                unforgiveness. It doesn&apos;t argue for forgiveness. It makes
-                the case by showing what happens when it&apos;s absent.
+      <section className="section" id="trailer" aria-label="Trailer">
+        <div className="container">
+          <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" />
+          <p className={s.note}>
+            <Tbc>Full-width production still to be supplied</Tbc>
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="play-title">
+        <div className={`container ${s.withAside}`}>
+          <div>
+            <h2 id="play-title" className="display-lg" style={{ marginBottom: 24 }}>The play</h2>
+            <div className="prose text-lg">
+              <p>
+                A father and son who love each other and can&apos;t say so. A household held together by pride and
+                silence. A truth buried long enough to become a wound. Our Son follows a family in{' '}
+                <Tbc>city/setting</Tbc> as old secrets surface and both men must decide whether to keep defending
+                themselves or risk being honest.
+              </p>
+              <p>
+                It is a story about masculinity, inheritance and the courage it takes to forgive, and to be forgiven.
+                Young audiences recognise it immediately. Adults often recognise it more slowly, and more painfully.
               </p>
             </div>
-
-            <div className={styles.heroVideo}>
-              <YouTubeFacade
-                videoId="moaDBwlF1r0"
-                title="Our Son — Award-Winning Production"
-              />
-            </div>
           </div>
-        </section>
-
-        {/* ── About the production ────────────────── */}
-        <section className={`section section--surface ${styles.block}`}>
-          <div className="container">
-            <SectionHeader
-              eyebrow="About the production"
-              headline="Written and directed by Jermaine Wong."
-              subhead="Our Son is the cultural anchor of the Forgiveness Framework. It was born from Jermaine's own reckoning with loss, and has been delivered to audiences across South London schools, colleges, and civic venues for over fifteen years."
-            />
-            <div className={styles.factsGrid}>
-              <div className={styles.fact}>
-                <div className={`text-xs ${styles.factLabel}`}>Format</div>
-                <h3 className={styles.factTitle}>One-hour theatre</h3>
-                <p className={styles.factBody}>
-                  A single one-hour performance designed to hold a room of any
-                  size — from a school assembly to a civic showcase. No
-                  interval, no interruption, no exit point.
-                </p>
+          <dl className={`${s.proof} ${s.aside}`} aria-label="About the performance">
+            {[
+              ['Running time', <Tbc key="r">minutes</Tbc>],
+              ['Suitable for', 'Ages 13 and up'],
+              ['Cast', <><Tbc>number</Tbc> professional actors</>],
+              ['Content guidance', <Tbc key="c">themes to note, e.g. family conflict, strong language</Tbc>],
+            ].map(([k, v]) => (
+              <div key={k} className={s.row} style={{ gridTemplateColumns: '1fr', padding: '14px 0' }}>
+                <dt className={s.rowTitle}>{k}</dt>
+                <dd className={s.rowBody}>{v}</dd>
               </div>
-              <div className={styles.fact}>
-                <div className={`text-xs ${styles.factLabel}`}>Partnership</div>
-                <h3 className={styles.factTitle}>Brixton House</h3>
-                <p className={styles.factBody}>
-                  Delivered in partnership with Brixton House, the borough
-                  landmark that provides the platform and legitimacy for the
-                  production to reach audiences beyond school settings.
-                </p>
-              </div>
-              <div className={styles.fact}>
-                <div className={`text-xs ${styles.factLabel}`}>What comes next</div>
-                <h3 className={styles.factTitle}>The Framework</h3>
-                <p className={styles.factBody}>
-                  After the performance, audiences engage with{' '}
-                  <Link href="/the-framework">the Forgiveness Framework</Link>{' '}
-                  — a structured process that helps young people decide what to
-                  do with what they have just felt.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-        {/* ── Audience response video ─────────────── */}
-        <section className={`section section--dark ${styles.block}`}>
-          <div className="container">
-            <SectionHeader
-              eyebrow="Audience response"
-              headline="How it lands."
-              subhead="The case for Our Son is always made most clearly by the people who have just watched it."
-            />
-            <div className={styles.testimonialWrap}>
-              <YouTubeFacade
-                videoId="KSyVRZz_0r0"
-                title="Our Son — Audience Testimonials"
-              />
-            </div>
+      <section className="section" aria-labelledby="why-title">
+        <div className="container container--narrow">
+          <h2 id="why-title" className="display-lg" style={{ marginBottom: 24 }}>Why it matters</h2>
+          <div className="prose text-lg">
+            <p>
+              Jermaine finished writing Our Son in 2023. Two weeks later, his son Keelen was killed. The play was not
+              written in response to that loss; it was already complete. But it has come to carry a weight no one
+              intended, and it is why Jermaine has committed to taking it to young people wherever they are.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── Pull quote ──────────────────────────── */}
-        <section className={`section section--surface ${styles.block}`}>
-          <div className="container">
-            <figure className={styles.quote}>
-              <blockquote className={`display-md ${styles.quoteText}`}>
-                &ldquo;This isn&apos;t a show about what happened.{' '}
-                <em>It&apos;s a show about what keeps happening</em> when
-                nothing changes.&rdquo;
-              </blockquote>
-              <figcaption className={`text-sm ${styles.quoteSource}`}>
-                — Jermaine Wong, Playwright &amp; Director
-              </figcaption>
-            </figure>
+      <section className="section section--surface" aria-labelledby="where-title">
+        <div className="container container--narrow">
+          <h2 id="where-title" className="display-lg" style={{ marginBottom: 24 }}>Where it&apos;s performed</h2>
+          <div className="prose">
+            <p>
+              Our Son tours to schools, alternative provision, theatres, churches and community venues. It works on a
+              full stage or in a school hall. It is the opening of{' '}
+              <Link href="/programmes/the-encounter" className="inline-link">The Encounter</Link> and{' '}
+              <Link href="/programmes/the-full-framework" className="inline-link">The Full Framework</Link>, and it
+              can also be booked on its own, followed by a Q&amp;A.
+            </p>
+            <p>
+              <Tbc>Venues and dates, once confirmed</Tbc>
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <TripleCTA
-          eyebrow="Bring Our Son to your venue"
-          headline="A single performance is the door into everything else."
-          intro="Our Son can be booked as a standalone performance or as the opening of a longer programme engagement. Fund a run, bring it to your borough, or book Jermaine to speak alongside it."
-        />
-      </main>
-      <Footer />
+      <section className="section" aria-labelledby="say-title">
+        <div className="container container--narrow">
+          <h2 id="say-title" className="display-lg" style={{ marginBottom: 32 }}>What audiences say</h2>
+          <Quote {...QUOTES.markPrince} size="lg" />
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="teachers-title">
+        <div className="container container--narrow">
+          <h2 id="teachers-title" className="display-lg" style={{ marginBottom: 24 }}>For teachers</h2>
+          <div className="prose">
+            <p>
+              A free resource pack supports the performance, with pre-show discussion prompts, character and theme
+              work for AQA Drama live theatre evaluation, and a follow-up lesson on conflict and forgiveness.
+            </p>
+            <p>
+              Resource pack: <Tbc>PDF to be supplied</Tbc>
+            </p>
+          </div>
+          <p className={s.note}>Our Son is produced by Final Call Productions.</p>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Bring Our Son to your school or venue."
+        text="Book it on its own with a Q&A, or as the opening of The Encounter or The Full Framework."
+      >
+        <Link href="/book?enquiry=our-son#enquiry" className="btn-primary">Book a performance</Link>
+      </CtaBand>
     </>
   );
 }

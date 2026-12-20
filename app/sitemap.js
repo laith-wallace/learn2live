@@ -1,23 +1,30 @@
+import { PROGRAMMES } from '../lib/programmes';
+import { CASE_STUDIES } from '../lib/case-studies';
+
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://learn2livelegacy.org';
 
 export default function sitemap() {
   const now = new Date();
-  const routes = [
-    { path: '',                          priority: 1.0,  changeFrequency: 'monthly' },
-    { path: '/fund',                     priority: 0.95, changeFrequency: 'monthly' },
-    { path: '/keynote',                  priority: 0.9,  changeFrequency: 'monthly' },
-    { path: '/programmes',               priority: 0.85, changeFrequency: 'monthly' },
-    { path: '/programmes/spoken-word',   priority: 0.85, changeFrequency: 'monthly' },
-    { path: '/programmes/filmmaking',    priority: 0.85, changeFrequency: 'monthly' },
-    { path: '/the-framework',            priority: 0.9,  changeFrequency: 'monthly' },
-    { path: '/our-son',                  priority: 0.9,  changeFrequency: 'monthly' },
-    { path: '/about',                    priority: 0.9,  changeFrequency: 'monthly' },
+  const paths = [
+    ['', 1.0],
+    ['/about', 0.8],
+    ['/programmes', 0.9],
+    ...PROGRAMMES.map((p) => [`/programmes/${p.slug}`, 0.9]),
+    ['/our-son', 0.8],
+    ['/my-name-is-trudy-ann', 0.6],
+    ['/training', 0.7],
+    ['/speaking', 0.7],
+    ['/impact', 0.8],
+    ...CASE_STUDIES.map((c) => [`/impact/${c.slug}`, 0.6]),
+    ['/partner-with-us', 0.8],
+    ['/book', 0.9],
+    ['/safeguarding-and-faqs', 0.5],
+    ['/privacy', 0.3],
   ];
-
-  return routes.map(({ path, priority, changeFrequency }) => ({
+  return paths.map(([path, priority]) => ({
     url: `${BASE_URL}${path}`,
     lastModified: now,
-    changeFrequency,
+    changeFrequency: 'monthly',
     priority,
   }));
 }

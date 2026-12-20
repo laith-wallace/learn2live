@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: 'Learn 2 Live Legacy — The Forgiveness Framework',
+    name: 'Learn 2 Live Legacy',
     short_name: 'Learn 2 Live',
     description:
-      'A structured, evidence-based framework that uses theatre and lived experience to help young people understand forgiveness as a practical human tool.',
+      'Theatre, film and spoken word programmes that help young people respond to harm with forgiveness instead of retaliation.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0A0A0A',

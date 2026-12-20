@@ -1,0 +1,152 @@
+/* ── Hero ──────────────────────────────────────── */
+.hero {
+  padding: calc(var(--nav-height) + clamp(40px, 6vw, 88px)) 0 clamp(56px, 7vw, 96px);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.heroText { display: flex; flex-direction: column; gap: 28px; }
+
+.heroLede { color: var(--text-muted); max-width: 56ch; }
+
+.heroFigure { display: flex; flex-direction: column; gap: 10px; }
+
+.heroImage {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.heroImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.credit { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ── Audiences ─────────────────────────────────── */
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+
+.audiences li { border-bottom: 1px solid var(--border); }
+.audiences li:nth-child(odd) { border-right: 1px solid var(--border); }
+
+.audience {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 32px 32px 32px 0;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.audiences li:nth-child(even) .audience { padding-left: 32px; padding-right: 0; }
+
+.audience p { color: var(--text-muted); max-width: 46ch; flex: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .audience:hover h3 { color: var(--accent); }
+  .audience:hover :global(.arrow-link) { gap: 12px; }
+}
+
+/* ── Three ways ────────────────────────────────── */
+.ways { border-top: 1px solid var(--border-strong); }
+
+.way {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.2fr) auto auto;
+  gap: 16px 40px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.waySummary { color: var(--text-muted); }
+
+.wayPrice {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.wayPriceLabel {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.waysNote { margin-top: 28px; color: var(--text-muted); }
+
+/* ── Split (text + media) ──────────────────────── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.splitText { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+
+/* ── Quotes ────────────────────────────────────── */
+.quotes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  margin-bottom: 56px;
+}
+
+.quoteStack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: clamp(0px, 3vw, 40px);
+  border-left: 1px solid var(--border);
+}
+
+.logos { margin-bottom: 40px; }
+
+/* ── Why ───────────────────────────────────────── */
+.why {
+  margin: 32px 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.why p {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.55;
+}
+
+.why .signature {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 900px) {
+  .heroGrid, .split, .quotes { grid-template-columns: 1fr; }
+  .way { grid-template-columns: 1fr; gap: 10px; }
+  .quoteStack { padding-left: 0; border-left: none; padding-top: 32px; border-top: 1px solid var(--border); }
+}
+
+@media (max-width: 700px) {
+  .audiences { grid-template-columns: 1fr; }
+  .audiences li:nth-child(odd) { border-right: none; }
+  .audience, .audiences li:nth-child(even) .audience { padding: 28px 0; }
+}

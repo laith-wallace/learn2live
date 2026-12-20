@@ -1,10 +1,11 @@
 import { Playfair_Display, Inter } from 'next/font/google';
+import Navbar from '../components/Navbar/Navbar';
+import Footer from '../components/Footer/Footer';
 import './globals.css';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '900'],
-  style: ['normal', 'italic'],
+  weight: ['400', '600', '700'],
   variable: '--font-playfair',
   display: 'swap',
   preload: true,
@@ -12,7 +13,7 @@ const playfair = Playfair_Display({
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
   preload: true,
@@ -20,37 +21,22 @@ const inter = Inter({
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://learn2livelegacy.org';
 
-const TITLE = 'Learn 2 Live Legacy — The Forgiveness Framework';
+const TITLE = 'Learn 2 Live Legacy · Theatre, film and forgiveness';
 const DESCRIPTION =
-  'A structured, evidence-based youth programme that uses theatre and lived experience to help young people in South London understand forgiveness as a practical tool for resilience.';
+  'Theatre, film and spoken word programmes that help young people respond to harm with forgiveness instead of retaliation. Book for your school.';
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: TITLE,
-    template: '%s | Learn 2 Live Legacy',
+    template: '%s',
   },
   description: DESCRIPTION,
   applicationName: 'Learn 2 Live Legacy',
   authors: [{ name: 'Jermaine Wong', url: BASE_URL + '/about' }],
   creator: 'Jermaine Wong',
   publisher: 'Learn 2 Live Legacy',
-  category: 'Non-profit',
-  keywords: [
-    'Forgiveness Framework',
-    'Learn 2 Live Legacy',
-    'Jermaine Wong',
-    'Our Son',
-    'youth resilience programme',
-    'South London youth programmes',
-    'theatre for change',
-    'civic arts education',
-    'Brixton House',
-    'Kiyan Prince Foundation',
-  ],
-  alternates: {
-    canonical: '/',
-  },
+  alternates: { canonical: '/' },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -63,7 +49,6 @@ export const metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    creator: '@learn2livelegacy',
   },
   robots: {
     index: true,
@@ -76,11 +61,7 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  formatDetection: { email: false, address: false, telephone: false },
 };
 
 export const viewport = {
@@ -88,159 +69,79 @@ export const viewport = {
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
 };
 
-// Structured data — rendered as a single JSON-LD graph so entities cross-reference cleanly.
+// Structured data: one JSON-LD graph so entities cross-reference cleanly.
+// Brand architecture: Learn 2 Live Legacy (org) -> programmes -> Our Son (play),
+// delivered through Final Call Productions Ltd.
+const programme = (slug, name, description) => ({
+  '@type': 'EducationalOccupationalProgram',
+  '@id': `${BASE_URL}/#${slug}`,
+  name,
+  description,
+  url: `${BASE_URL}/programmes/${slug}`,
+  provider: { '@id': `${BASE_URL}/#organization` },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'Young people aged 13 and up' },
+});
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'NGO',
+      '@type': 'Organization',
       '@id': `${BASE_URL}/#organization`,
       name: 'Learn 2 Live Legacy',
-      alternateName: 'Learn 2 Live',
       url: BASE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/icon.png`,
-        width: 192,
-        height: 192,
-      },
-      image: `${BASE_URL}/opengraph-image`,
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/icon.png` },
       description: DESCRIPTION,
       founder: { '@id': `${BASE_URL}/#jermaine-wong` },
-      foundingDate: '2009',
-      areaServed: {
-        '@type': 'AdministrativeArea',
-        name: 'South London',
+      parentOrganization: {
+        '@type': 'Organization',
+        '@id': `${BASE_URL}/#final-call-productions`,
+        name: 'Final Call Productions Ltd',
       },
-      knowsAbout: [
-        'Forgiveness',
-        'Youth resilience',
-        'Theatre for social change',
-        'Community arts education',
-      ],
-      sameAs: [],
-      potentialAction: {
-        '@type': 'DonateAction',
-        name: 'Fund This Initiative',
-        target: `${BASE_URL}/fund`,
-        description:
-          'Fund a structured, repeatable model designed to break cycles of harm — from £5,000 pilot workshops to £100,000+ borough rollouts.',
-      },
+      areaServed: { '@type': 'Country', name: 'England' },
+      knowsAbout: ['Forgiveness', 'Serious youth violence prevention', 'Applied theatre', 'Spoken word'],
     },
     {
       '@type': 'Person',
       '@id': `${BASE_URL}/#jermaine-wong`,
       name: 'Jermaine Wong',
-      jobTitle: 'Playwright, Director and Founder',
+      jobTitle: 'Founder, playwright and Creative Director of Final Call Productions',
       description:
-        'Playwright, director and founder of Learn 2 Live Legacy. Over 15 years delivering theatre-based youth work across South London.',
+        'Playwright, filmmaker, spoken word artist and QTS-qualified drama teacher with nearly 30 years in inner-city secondary education.',
       url: `${BASE_URL}/about`,
-      affiliation: { '@id': `${BASE_URL}/#organization` },
       worksFor: { '@id': `${BASE_URL}/#organization` },
-      knowsAbout: [
-        'Playwriting',
-        'Theatre direction',
-        'Youth programmes',
-        'The Forgiveness Framework',
-      ],
-    },
-    {
-      '@type': 'TheaterEvent',
-      '@id': `${BASE_URL}/#our-son`,
-      name: 'Our Son',
-      description:
-        'An award-winning, one-hour theatrical production that anchors the Forgiveness Framework by placing audiences inside the consequence of unforgiveness.',
-      performer: { '@id': `${BASE_URL}/#jermaine-wong` },
-      organizer: { '@id': `${BASE_URL}/#organization` },
-      url: `${BASE_URL}/our-son`,
-      location: {
-        '@type': 'Place',
-        name: 'Brixton House',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Brixton',
-          addressRegion: 'London',
-          addressCountry: 'GB',
-        },
-      },
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      image: `${BASE_URL}/images/jermaine-restoration-revolution-portrait.jpg`,
     },
     {
       '@type': 'CreativeWork',
-      '@id': `${BASE_URL}/#forgiveness-framework`,
-      name: 'The Forgiveness Framework',
-      creator: { '@id': `${BASE_URL}/#jermaine-wong` },
-      publisher: { '@id': `${BASE_URL}/#organization` },
-      url: `${BASE_URL}/the-framework`,
-      description:
-        'A four-phase structured programme — Recognition, Reflection, Reframe, Recommitment — that helps young people understand forgiveness as a practical tool for building resilience.',
-      inLanguage: 'en-GB',
-      audience: {
-        '@type': 'PeopleAudience',
-        audienceType: 'Young people and educators',
-      },
+      '@id': `${BASE_URL}/#our-son`,
+      name: 'Our Son',
+      genre: 'Theatre',
+      description: 'A play about fathers, sons, and the truth that waits between them.',
+      author: { '@id': `${BASE_URL}/#jermaine-wong` },
+      producer: { '@id': `${BASE_URL}/#final-call-productions` },
+      url: `${BASE_URL}/our-son`,
     },
     {
-      '@type': 'EducationalOccupationalProgram',
-      '@id': `${BASE_URL}/#spoken-word`,
-      name: 'Spoken Word',
-      description:
-        'A structured creative intervention that transforms lived experience into written and performed work, culminating in a public showcase.',
-      url: `${BASE_URL}/programmes/spoken-word`,
-      provider: { '@id': `${BASE_URL}/#organization` },
-      programType: 'Youth arts programme',
-      educationalLevel: 'Secondary and further education',
-      occupationalCategory: 'Youth creative development',
-      audience: {
-        '@type': 'EducationalAudience',
-        educationalRole: 'Young people aged 14–21',
-      },
+      '@type': 'CreativeWork',
+      '@id': `${BASE_URL}/#my-name-is-trudy-ann`,
+      name: 'My Name Is Trudy-Ann',
+      genre: 'Theatre',
+      description: 'A play about grooming, harm and finding your voice. A new play by Jermaine Wong, in development.',
+      author: { '@id': `${BASE_URL}/#jermaine-wong` },
+      creativeWorkStatus: 'In development',
+      url: `${BASE_URL}/my-name-is-trudy-ann`,
     },
-    {
-      '@type': 'EducationalOccupationalProgram',
-      '@id': `${BASE_URL}/#filmmaking`,
-      name: 'Filmmaking',
-      description:
-        'A cinematic pathway where young people develop, write, shoot, and premiere their own short films.',
-      url: `${BASE_URL}/programmes/filmmaking`,
-      provider: { '@id': `${BASE_URL}/#organization` },
-      programType: 'Youth arts programme',
-      educationalLevel: 'Secondary and further education',
-      occupationalCategory: 'Youth creative development',
-      audience: {
-        '@type': 'EducationalAudience',
-        educationalRole: 'Young people aged 14–21',
-      },
-    },
-    {
-      '@type': 'Service',
-      '@id': `${BASE_URL}/#keynote-speaking`,
-      name: 'Keynote Speaking — Jermaine Wong',
-      description:
-        'Keynote speaking engagements on forgiveness, youth resilience, interrupting cycles of harm, and the role of theatre in civic intervention.',
-      url: `${BASE_URL}/keynote`,
-      provider: { '@id': `${BASE_URL}/#jermaine-wong` },
-      serviceType: 'Public speaking',
-      areaServed: {
-        '@type': 'AdministrativeArea',
-        name: 'United Kingdom',
-      },
-      audience: {
-        '@type': 'Audience',
-        audienceType:
-          'Schools, civic events, cultural institutions, professional audiences',
-      },
-    },
+    programme('the-encounter', 'The Encounter', 'One day that opens the conversation: a performance of Our Son, a live Q&A and a workshop.'),
+    programme('the-programme', 'The Programme', 'Six sessions with a core group of up to 15 young people, built around STEPS, ending with a spoken word showcase.'),
+    programme('the-full-framework', 'The Full Framework', 'A whole-school performance, workshops, spoken word, a short film made by young people, and a premiere.'),
     {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
       name: 'Learn 2 Live Legacy',
-      description: DESCRIPTION,
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'en-GB',
     },
@@ -254,7 +155,6 @@ export default function RootLayout({ children }) {
       className={`${playfair.variable} ${inter.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://img.youtube.com" crossOrigin="" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -262,7 +162,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        {children}
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
