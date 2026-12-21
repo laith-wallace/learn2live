@@ -58,7 +58,10 @@ export default function ProgrammesPage() {
   return (
     <>
       <PageHeader
-        title="Programmes"
+        note="The Forgiveness Framework"
+        landscape
+        photo="/images/our-son/our-son-stage-wide.jpg"
+        title={<span className="text-accent">Programmes</span>}
         lede="Every Learn 2 Live Legacy programme starts from the same place: young people already carry more than we see. Our work gives them a story to see it in, a language to talk about it, and a practised choice for the moment conflict happens."
       >
         <Link href="/book" className="btn-primary">Book a programme</Link>

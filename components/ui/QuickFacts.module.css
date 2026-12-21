@@ -1,12 +1,11 @@
 .box {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 2px solid var(--accent);
   padding: clamp(20px, 3vw, 32px);
 }
 
 .title {
-  font-size: 1rem;
+  font: 600 1.65rem var(--font-display);
   font-weight: 600;
   margin-bottom: 12px;
 }
@@ -15,7 +14,8 @@
 
 .row {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: min(35%, 120px) minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 16px;
   padding: 12px 0;
   border-top: 1px solid var(--border);

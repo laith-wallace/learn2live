@@ -49,7 +49,8 @@ export default async function CaseStudyPage({ params }) {
   return (
     <>
       <PageHeader
-        note={<Link href="/impact" className="inline-link">Impact: case studies</Link>}
+        note={<Link href="/impact" className="inline-link">Impact · {c.settingLabel}</Link>}
+        detail
         title={c.title}
         lede={c.headline}
       />

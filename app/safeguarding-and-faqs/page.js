@@ -138,7 +138,13 @@ function Faq({ items }) {
 export default function SafeguardingPage() {
   return (
     <>
-      <PageHeader title="Safeguarding and FAQs" />
+      <PageHeader
+        note="For schools and families"
+        title={<><span className="text-accent">Safeguarding</span> and FAQs</>}
+      >
+        <a href="#faq" className="btn-primary">Frequently asked questions</a>
+        <a href="#booking-terms" className="btn-ghost">Booking terms</a>
+      </PageHeader>
 
       <section className="section" aria-labelledby="commitment-title">
         <div className="container container--narrow">
@@ -158,7 +164,7 @@ export default function SafeguardingPage() {
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="faq-title">
+      <section className="section section--surface" id="faq" aria-labelledby="faq-title">
         <div className="container container--narrow">
           <h2 id="faq-title" className="display-lg" style={{ marginBottom: 24 }}>Frequently asked questions</h2>
           <Faq items={FAQS} />

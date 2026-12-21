@@ -8,9 +8,9 @@ import styles from './YouTubeFacade.module.css';
  * the visitor presses play, and the player uses youtube-nocookie.com so
  * the site keeps to essential cookies only.
  */
-export default function YouTubeFacade({ videoId, title }) {
+export default function YouTubeFacade({ videoId, title, poster }) {
   const [active, setActive] = useState(false);
-  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  const thumbnailUrl = poster ?? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 
   return (
     <div className={styles.wrap}>

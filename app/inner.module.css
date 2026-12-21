@@ -32,7 +32,7 @@
 }
 
 .rowTitle {
-  font-weight: 600;
+  font: 600 1.28rem/1.3 var(--font-display);
   color: var(--text-primary);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .step::before {
-  content: counter(step);
+  content: counter(step, decimal-leading-zero);
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
@@ -71,8 +71,7 @@
 .proof {
   padding: clamp(20px, 3vw, 28px);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 2px solid var(--accent);
 }
 
 .proofTitle {
@@ -86,6 +85,8 @@
   flex-direction: column;
   gap: 12px;
 }
+
+.bookBox > p { flex: 1; overflow-wrap: anywhere; }
 
 .bookBox :global(.btn-primary),
 .bookBox :global(.btn-ghost) { width: 100%; }
@@ -171,7 +172,7 @@
 /* Card grid for case studies on inner pages */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 
@@ -200,8 +201,8 @@
   align-items: center;
   gap: 16px;
   min-height: 56px;
-  padding: 16px 0;
-  font-weight: 600;
+  padding: 22px 0;
+  font: 600 1.3rem/1.4 var(--font-display);
   cursor: pointer;
   list-style: none;
 }
@@ -291,4 +292,27 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius);
+}
+
+.manifesto, .principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.manifesto { grid-template-columns: 2fr 3fr; }
+.manifesto h2 { margin-bottom: 24px; }
+.manifesto h2 + p { text-wrap: balance; font-size: clamp(2rem, 3.4vw, 3.25rem); }
+.principles { counter-reset: principle; row-gap: 40px; }
+.principles li { border-top: 1px solid var(--border-strong); padding-top: 24px; }
+.principles li::before {
+  counter-increment: principle;
+  content: counter(principle, decimal-leading-zero);
+  color: var(--accent);
+  font: 600 0.875rem var(--font-body);
+}
+.principles h3 { margin: 16px 0 12px; }
+
+@media (max-width: 760px) {
+  .manifesto, .principles { grid-template-columns: minmax(0, 1fr); }
 }

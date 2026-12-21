@@ -35,13 +35,21 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="Lasting change starts on the inside."
+        note="About Learn 2 Live Legacy"
+        photo="/jermaine-wong-profile.jpg"
+        title={<>Lasting change starts <span className="text-accent">on the inside.</span></>}
         lede="Learn 2 Live Legacy exists to change how young people, families and institutions respond to pain. We work to move them away from retaliation, silence and hopelessness, and towards forgiveness, responsibility and healing."
-      />
+      >
+        <a className="btn-primary" href="#jermaine">Meet Jermaine</a>
+        <a className="btn-ghost" href="#how">How we work</a>
+      </PageHeader>
 
       <section className="section" aria-labelledby="believe-title">
-        <div className="container container--narrow">
-          <h2 id="believe-title" className="display-lg" style={{ marginBottom: 28 }}>What we believe</h2>
+        <div className={`container ${s.manifesto}`}>
+          <div>
+            <h2 id="believe-title" className="kicker">What we believe</h2>
+            <p className="display-md">We treat forgiveness as a <span className="text-accent">decision</span>, not a feeling.</p>
+          </div>
           <div className="prose text-lg">
             <p>
               Violence rarely begins with a weapon. It begins with a wound that nobody named, a pride that couldn&apos;t
@@ -49,7 +57,7 @@ export default function AboutPage() {
               police tape deal with what happens next. We work earlier, with what is happening inside.
             </p>
             <p>
-              We treat forgiveness as a decision, not a feeling. It is a decision to stop the harm travelling any
+              Forgiveness is a decision to stop the harm travelling any
               further. It doesn&apos;t excuse what was done, and it doesn&apos;t mean pretending it didn&apos;t hurt. It
               means refusing to let the worst thing that happened to you decide who you become.
             </p>
@@ -113,13 +121,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="how-title">
+      <section className="section" id="how" aria-labelledby="how-title">
         <div className="container">
           <h2 id="how-title" className="display-lg" style={{ marginBottom: 28 }}>How we work</h2>
-          <ul className={s.rows}>
+          <ul className={s.principles}>
             {HOW.map(([title, body]) => (
-              <li key={title} className={s.row}>
-                <h3 className={s.rowTitle}>{title}</h3>
+              <li key={title}>
+                <h3 className="display-sm">{title}</h3>
                 <p className={s.rowBody}>{body}</p>
               </li>
             ))}
