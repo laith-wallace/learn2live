@@ -63,7 +63,6 @@ export default function Home() {
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroText}>
-            <p className="kicker">The Forgiveness Framework</p>
             <h1 id="hero-title" className={styles.heroTitle}>
               <span>Forgiveness</span> over retaliation.
             </h1>
