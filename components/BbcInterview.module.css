@@ -17,50 +17,7 @@
 
 .logo { filter: invert(1); }
 
-.player {
-  position: relative;
-  background: var(--black);
-  border-radius: var(--radius);
-  box-shadow: 0 16px 44px rgb(0 0 0 / 28%);
-}
-
-.player video {
-  width: 100%;
-  aspect-ratio: 634 / 360;
-  border-radius: inherit;
-}
-
-.play {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  padding: clamp(16px, 2vw, 28px);
-  background: linear-gradient(transparent 42%, rgb(0 0 0 / 90%));
-  border: none;
-  border-radius: inherit;
-  color: var(--white);
-  cursor: pointer;
-  font: 600 1rem/52px var(--font-body);
-}
-
-.play svg {
-  color: var(--accent);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.play span { margin-left: auto; font-size: 0.9rem; }
-.play:hover svg { transform: scale(1.06); }
-.error { padding: 16px; }
-
 @media (max-width: 850px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .copy { gap: 16px; }
-}
-
-@media (max-width: 500px) {
-  .play { gap: 10px; line-height: 44px; font-size: 0.9rem; padding: 12px; }
-  .play svg { width: 44px; height: 44px; }
 }

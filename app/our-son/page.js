@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
+import VideoPlayer from '../../components/ui/VideoPlayer';
 import Quote from '../../components/ui/Quote';
 import CtaBand from '../../components/ui/CtaBand';
 import YouTubeFacade from '../../components/shared/YouTubeFacade/YouTubeFacade';
@@ -110,15 +111,24 @@ export default function OurSonPage() {
       </section>
 
       <section className="section section--surface" aria-labelledby="why-title">
-        <div className="container container--narrow">
-          <h2 id="why-title" className="display-lg" style={{ marginBottom: 24 }}>Why it matters</h2>
-          <div className="prose text-lg">
-            <p>
-              Jermaine finished writing Our Son in 2023. Two weeks later, his son Keelen was killed. The play was not
-              written in response to that loss; it was already complete. But it has come to carry a weight no one
-              intended, and it is why Jermaine has committed to taking it to young people wherever they are.
-            </p>
+        <div className={`container ${s.cols}`} style={{ alignItems: 'center' }}>
+          <div>
+            <h2 id="why-title" className="display-lg" style={{ marginBottom: 24 }}>Why it matters</h2>
+            <div className="prose text-lg">
+              <p>
+                Jermaine finished writing Our Son in 2023. Two weeks later, his son Keelen was killed. The play was not
+                written in response to that loss; it was already complete. But it has come to carry a weight no one
+                intended, and it is why Jermaine has committed to taking it to young people wherever they are.
+              </p>
+            </div>
           </div>
+          <VideoPlayer
+            source="/Jermaine-Wong_Our%20Son.mp4"
+            title="Jermaine Wong on writing Our Son"
+            poster="/images/our-son/jermaine-interview.webp"
+            duration="1:14"
+            label="Watch Jermaine"
+          />
         </div>
       </section>
 
