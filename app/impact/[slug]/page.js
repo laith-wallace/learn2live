@@ -73,6 +73,18 @@ export default async function CaseStudyPage({ params }) {
           <article>
             <Part title="The challenge">{c.challenge}</Part>
             <Part title="What we did">{c.whatWeDid}</Part>
+            {c.bodyPhoto && (
+              <figure className={`${s.block} ${s.figure}`}>
+                <Image
+                  src={c.bodyPhoto.src}
+                  alt={c.bodyPhoto.alt}
+                  width={c.bodyPhoto.width}
+                  height={c.bodyPhoto.height}
+                  sizes="(max-width: 960px) 90vw, 630px"
+                />
+                <figcaption className={s.credit}>{c.bodyPhoto.caption}</figcaption>
+              </figure>
+            )}
             <Part title="What changed">{c.whatChanged}</Part>
 
             {quotes.length ? (
