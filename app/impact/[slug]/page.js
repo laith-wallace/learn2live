@@ -78,8 +78,6 @@ export default async function CaseStudyPage({ params }) {
                 <p className={s.muted}>{c.honestNote}</p>
               </div>
             ) : null}
-
-            {c.pending ? <p className={s.note}>{c.pending}</p> : null}
           </article>
 
           <aside className={s.aside} aria-label="At a glance">

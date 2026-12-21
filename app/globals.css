@@ -248,20 +248,6 @@ button.arrow-link {
 .section-head > * + * { margin-top: 16px; }
 .section-head p { color: var(--text-muted); }
 
-/* ─── DRAFT PLACEHOLDER ─────────────────────────── */
-/* Square-bracket copy from the content doc that Jermaine has not
-   confirmed yet. Styled to be impossible to miss before launch. */
-.tbc {
-  display: inline;
-  padding: 0 4px;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px dashed var(--accent-border);
-  border-radius: 2px;
-  font-style: normal;
-  font-weight: 500;
-}
-
 /* ─── SCREEN READER ONLY ────────────────────────── */
 .sr-only {
   position: absolute;

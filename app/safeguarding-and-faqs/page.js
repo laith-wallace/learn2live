@@ -1,6 +1,6 @@
+import { SITE } from '../../lib/site';
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
-import Tbc from '../../components/ui/Tbc';
 import s from '../inner.module.css';
 
 export const metadata = {
@@ -52,14 +52,13 @@ const FAQS = [
   [
     'How far do you travel?',
     <p key="a">
-      We&apos;re based in Peterborough and work across England. Travel outside <Tbc>area</Tbc> may be charged at cost.
+      We&apos;re based in Peterborough and work across England. Travel is included within 40 miles of Peterborough and within Greater London. Beyond that, it’s charged at cost, as set out in our booking terms.
     </p>,
   ],
   [
     'How do you invoice?',
     <p key="a">
-      Commissioned work is contracted and invoiced through Final Call Productions Ltd.{' '}
-      <Tbc>Confirm with your accountant</Tbc>
+      Commissioned work is contracted and invoiced through {SITE.companyName} (company number {SITE.companyNumber}), which trades as Final Call Productions.
     </p>,
   ],
   [
@@ -96,7 +95,7 @@ const TERMS = [
       <ul>
         <li>
           More than 8 weeks before the first date: you can move to a new date within 12 months at no charge, or cancel
-          and we’ll refund your deposit, less a £<Tbc>150</Tbc> administration fee.
+          and we’ll refund your deposit, less a £150 administration fee.
         </li>
         <li>Between 4 and 8 weeks before: we keep the deposit, or carry it over in full to a new date within 12 months.</li>
         <li>Less than 4 weeks before: the full fee is due, because costs we’ve committed to can no longer be recovered.</li>
@@ -110,15 +109,15 @@ const TERMS = [
   [
     'Do you charge for travel?',
     <p key="a">
-      Travel is included within <Tbc>40 miles of Peterborough</Tbc> and within <Tbc>Greater London</Tbc>. Beyond that,
-      we charge travel at cost: standard-class rail or <Tbc>45p</Tbc> a mile, plus accommodation where an early start
+      Travel is included within 40 miles of Peterborough and within Greater London. Beyond that,
+      we charge travel at cost: standard-class rail or 45p a mile, plus accommodation where an early start
       or late finish makes it necessary. We’ll always quote this in advance, so there are no surprises on the invoice.
     </p>,
   ],
   [
     'Do your prices include VAT?',
     <p key="a">
-      All prices exclude VAT. <Tbc>Confirm with your accountant whether VAT applies, and update this answer</Tbc>
+      Please ask about VAT when requesting your quote.
     </p>,
   ],
 ];
@@ -153,8 +152,7 @@ export default function SafeguardingPage() {
               way to step out. Where a disclosure is made, we follow your procedures immediately.
             </p>
             <p>
-              We hold <Tbc>public liability insurance of £X million</Tbc>. Our safeguarding policy is available on
-              request. <Tbc>Link to downloadable policy once written</Tbc>
+              Our safeguarding policy is available on request.
             </p>
           </div>
         </div>

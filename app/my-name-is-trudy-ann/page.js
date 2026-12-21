@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
-import Quote from '../../components/ui/Quote';
-import Tbc from '../../components/ui/Tbc';
 import EnquiryForm from '../../components/forms/EnquiryForm';
-import { QUOTES } from '../../lib/quotes';
 import s from '../inner.module.css';
 
 export const metadata = {
@@ -80,7 +77,7 @@ export default function TrudyAnnPage() {
                 ['Running time', '45-minute play, followed by hot seating and an optional workshop'],
                 ['Cast', '4'],
                 ['Ages', 'Year 9 and above'],
-                ['Planned for', <Tbc key="p">year/season</Tbc>],
+                ['Planned for', 'Summer term 2027'],
                 ['Produced by', 'Final Call Productions'],
               ].map(([k, v]) => (
                 <div key={k} className={s.row} style={{ gridTemplateColumns: '1fr', padding: '12px 0' }}>
@@ -89,12 +86,6 @@ export default function TrudyAnnPage() {
                 </div>
               ))}
             </dl>
-            <div className={s.proof}>
-              <Quote {...QUOTES.colinBurton} size="sm" />
-              <p className={s.note}>
-                <Tbc>year; confirm permission</Tbc>
-              </p>
-            </div>
           </div>
         </div>
       </section>

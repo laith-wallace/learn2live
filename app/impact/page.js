@@ -2,7 +2,6 @@ import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import CaseStudyGrid from '../../components/ui/CaseStudyGrid';
 import CtaBand from '../../components/ui/CtaBand';
-import Tbc from '../../components/ui/Tbc';
 import { CASE_STUDIES, SETTINGS } from '../../lib/case-studies';
 import s from '../inner.module.css';
 
@@ -65,7 +64,8 @@ export default function ImpactPage() {
                 and produced public performances by young people who had rarely been trusted with a stage.
               </p>
               <p>
-                <Tbc>Add one or two evidenced examples from his CV</Tbc>
+                Since 2008 he has led at least two whole-school productions every year, alongside a range of
+                short film projects with young people.
               </p>
             </div>
           </div>

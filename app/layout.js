@@ -1,4 +1,5 @@
 import { Playfair_Display, Inter } from 'next/font/google';
+import { SITE } from '../lib/site';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 import './globals.css';
@@ -73,7 +74,7 @@ export const viewport = {
 
 // Structured data: one JSON-LD graph so entities cross-reference cleanly.
 // Brand architecture: Learn 2 Live Legacy (org) -> programmes -> Our Son (play),
-// delivered through Final Call Productions Ltd.
+// delivered through Final Call Productions.
 const programme = (slug, name, description) => ({
   '@type': 'EducationalOccupationalProgram',
   '@id': `${BASE_URL}/#${slug}`,
@@ -98,7 +99,8 @@ const jsonLd = {
       parentOrganization: {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#final-call-productions`,
-        name: 'Final Call Productions Ltd',
+        name: SITE.companyName,
+        alternateName: 'Final Call Productions',
       },
       areaServed: { '@type': 'Country', name: 'England' },
       knowsAbout: ['Forgiveness', 'Serious youth violence prevention', 'Applied theatre', 'Spoken word'],

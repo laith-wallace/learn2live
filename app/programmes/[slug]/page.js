@@ -4,7 +4,6 @@ import PageHeader from '../../../components/ui/PageHeader';
 import QuickFacts from '../../../components/ui/QuickFacts';
 import Quote from '../../../components/ui/Quote';
 import CaseStudyCard from '../../../components/ui/CaseStudyCard';
-import Tbc from '../../../components/ui/Tbc';
 import { PROGRAMMES, getProgramme } from '../../../lib/programmes';
 import { getCaseStudy } from '../../../lib/case-studies';
 import { QUOTES } from '../../../lib/quotes';
@@ -105,9 +104,6 @@ export default async function ProgrammePage({ params }) {
             <div className={`${s.proof} ${s.bookBox}`}>
               <p className="display-sm">From {p.priceFrom}</p>
               <Link href={bookHref} className="btn-primary">Book {p.name}</Link>
-              <p className={s.muted} style={{ fontSize: '0.92rem' }}>
-                Information pack: <Tbc>PDF to be supplied</Tbc>
-              </p>
             </div>
             {quote ? (
               <div className={s.proof}>

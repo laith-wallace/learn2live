@@ -4,7 +4,6 @@ import Quote from '../../components/ui/Quote';
 import CaseStudyCard from '../../components/ui/CaseStudyCard';
 import LogoStrip from '../../components/ui/LogoStrip';
 import CtaBand from '../../components/ui/CtaBand';
-import Tbc from '../../components/ui/Tbc';
 import { getCaseStudy } from '../../lib/case-studies';
 import { QUOTES } from '../../lib/quotes';
 import s from '../inner.module.css';
@@ -76,9 +75,6 @@ export default function SpeakingPage() {
       <section className="section" aria-labelledby="recent-title">
         <div className={`container ${s.withAside}`}>
           <div>
-            <p className={s.note} style={{ marginTop: 0, marginBottom: 32 }}>
-              <Tbc>Short showreel video, 1 to 2 minutes</Tbc>
-            </p>
             <h2 id="recent-title" className="display-lg" style={{ marginBottom: 28 }}>Recently</h2>
             <div className={s.quoteList}>
               <Quote {...QUOTES.steveChalkeLong} />
@@ -99,15 +95,14 @@ export default function SpeakingPage() {
               </div>
               <div>
                 <h3 className="display-sm" style={{ marginBottom: 12 }}>
-                  Artist in residence, Oasis Hope Hack (<Tbc>year</Tbc>)
+                  Artist in residence (2025)
                 </h3>
                 <p className={s.muted}>
-                  At Oasis&apos;s Hope Hack, Jermaine was artist in residence. He took part in the day&apos;s workshops
-                  and closed the event with a reflective poem written in response to what he had heard.{' '}
-                  <Tbc>Confirm with Oasis that the Hope Hack can be named</Tbc>
+                  Jermaine took part in the day&apos;s workshops
+                  and closed the event with a reflective poem written in response to what he had heard.
                 </p>
                 <p style={{ marginTop: 16 }}>
-                  <Link href="/impact/oasis-hope-hack" className="arrow-link">Read the case study</Link>
+                  <Link href="/impact/artist-in-residence-2025" className="arrow-link">Read the case study</Link>
                 </p>
               </div>
             </div>

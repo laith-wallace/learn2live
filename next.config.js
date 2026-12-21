@@ -71,6 +71,7 @@ const nextConfig = {
   // Old URLs keep working after the December 2026 rebuild.
   async redirects() {
     const moved = [
+      ['/impact/oasis-hope-hack', '/impact/artist-in-residence-2025'],
       ['/fund', '/partner-with-us'],
       ['/keynote', '/speaking'],
       ['/the-framework', '/programmes'],

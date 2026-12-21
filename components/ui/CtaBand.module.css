@@ -30,12 +30,6 @@
   color: var(--black);
 }
 
-.band :global(.tbc) {
-  color: var(--black);
-  background: rgba(10, 10, 10, 0.08);
-  border-color: rgba(10, 10, 10, 0.4);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .band :global(.btn-primary:hover) { background: var(--surface-3); border-color: var(--surface-3); }
   .band :global(.btn-ghost:hover) { background: rgba(10, 10, 10, 0.08); color: var(--black); }
