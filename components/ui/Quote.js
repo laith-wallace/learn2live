@@ -5,7 +5,7 @@ import styles from './Quote.module.css';
  * Attributed quote. Every quote on the site carries a name and a role:
  * unattributed testimonials were removed at the content doc's request.
  */
-export default function Quote({ text, name, role, portrait, size = 'md' }) {
+export default function Quote({ text, name, role, portrait, portraitTransform, size = 'md' }) {
   return (
     <figure className={`${styles.quote} ${styles[size] || ''}`}>
       <div className={styles.mark} aria-hidden="true">
@@ -19,7 +19,7 @@ export default function Quote({ text, name, role, portrait, size = 'md' }) {
       <figcaption className={styles.cite}>
         {portrait && (
           <span className={styles.portrait}>
-            <Image src={portrait} alt="" width={64} height={64} unoptimized />
+            <Image src={portrait} alt="" width={64} height={64} style={{ transform: portraitTransform }} unoptimized />
           </span>
         )}
         <span className={styles.author}>

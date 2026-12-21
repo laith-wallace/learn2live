@@ -50,6 +50,7 @@ export default async function CaseStudyPage({ params }) {
     <>
       <PageHeader
         detail
+        backdrop={c.backdrop}
         title={c.title}
         lede={c.headline}
         aside={c.heroImage && (
