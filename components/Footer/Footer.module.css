@@ -68,8 +68,6 @@
   color: var(--text-muted);
 }
 
-.legalNote { margin-left: 4px; }
-
 @media (max-width: 960px) {
   .top { grid-template-columns: 1fr 1fr; }
   .mailing { grid-column: 1 / -1; }

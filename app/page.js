@@ -6,7 +6,6 @@ import { QUOTES } from '../lib/quotes';
 import Quote from '../components/ui/Quote';
 import LogoStrip from '../components/ui/LogoStrip';
 import CtaBand from '../components/ui/CtaBand';
-import { orTbc } from '../components/ui/Tbc';
 import YouTubeFacade from '../components/shared/YouTubeFacade/YouTubeFacade';
 import styles from './home.module.css';
 
@@ -157,7 +156,6 @@ export default function Home() {
             </div>
             <div className={styles.quoteStack}>
               <Quote {...QUOTES.steveChalkeShort} size="sm" />
-              <Quote {...QUOTES.greenwichAchieved} size="sm" />
             </div>
           </div>
           <div className={styles.logos}>
@@ -193,7 +191,7 @@ export default function Home() {
         text={
           <>
             Tell us about your setting and we&apos;ll come back to you within{' '}
-            {orTbc(SITE.bookResponseTime, 'two working days')} with dates and a clear plan.
+            {SITE.bookResponseTime} with dates and a clear plan.
           </>
         }
       >

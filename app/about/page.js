@@ -1,8 +1,8 @@
 import Image from 'next/image';
+import { SITE } from '../../lib/site';
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import CtaBand from '../../components/ui/CtaBand';
-import Tbc from '../../components/ui/Tbc';
 import s from '../inner.module.css';
 
 export const metadata = {
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 and self-control.
               </p>
               <p>
-                <Tbc>Link: Jermaine’s BBC interview</Tbc>
+                <a className="inline-link" href="https://www.youtube.com/watch?v=_qtjZkFMejw">Watch Jermaine’s interview with the BBC</a>
               </p>
               <p>
                 In 2023 he completed Our Son, a play about a father, a son and forgiveness. Two weeks later, in
@@ -86,15 +86,18 @@ export default function AboutPage() {
               </p>
               <p>
                 Learn 2 Live Legacy is the result: a body of work that carries pain honestly without leaving people
-                there. Jermaine is also the Creative Director of Final Call Productions, the creative production
+                there. Jermaine is also the Creative Director of Final Call Productions, the award-winning creative production
                 company behind his theatre and film work. He is a minister, a public speaker and a father, and he now
-                lives and works in Peterborough. He has been artist in residence at Oasis&apos;s Hope Hack and, in 2026,
-                artist in residence and a keynote speaker at The Restoration Revolution, the national gathering on
+                lives and works in Peterborough. In 2026 he was artist in residence and a keynote speaker at The Restoration Revolution, the national gathering on
                 justice reform convened by Oasis and SHiFT.
               </p>
-              <p>
-                <Tbc>Awards and recognition, only those that can be evidenced: name of award, year, awarding body</Tbc>
-              </p>
+              <h3 className="display-sm">Awards for <em>No Poetry</em></h3>
+              <p>A short film by Final Call Productions</p>
+              <ul>
+                <li>Best Screenplay (Short Film), International Christian Film and Music Festival 2018</li>
+                <li>Best of the Fest, Short Film, Inspired Faith Film Festival 2018</li>
+                <li>Best Mini-Film, Christian Online Film Festival, September 2017</li>
+              </ul>
             </div>
           </div>
           <figure className={`${s.figure} ${s.aside}`}>
@@ -133,7 +136,7 @@ export default function AboutPage() {
             <p>
               Learn 2 Live Legacy is our programme of work with young people, schools and communities. Final Call
               Productions is the creative company behind the theatre and film. Two names, one mission. Commissioned
-              work is contracted through Final Call Productions Ltd.
+              work is contracted through {SITE.companyName}, which trades as Final Call Productions.
             </p>
           </div>
         </div>

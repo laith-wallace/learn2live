@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import CtaBand from '../../components/ui/CtaBand';
-import Tbc from '../../components/ui/Tbc';
 import { PROGRAMMES } from '../../lib/programmes';
 import s from '../inner.module.css';
 
@@ -21,7 +20,7 @@ const COMPARE = [
       'Changing culture across a school or community',
     ],
   },
-  { label: 'Length', values: ['One day', 'Six sessions', <Tbc key="t">One term</Tbc>] },
+  { label: 'Length', values: ['One day', 'Six sessions', 'Six sessions, plus the performance and premiere'] },
   {
     label: 'Includes',
     values: [
@@ -156,7 +155,7 @@ export default function ProgrammesPage() {
 
           <div className={s.block} id="steps-coaching">
             <h2 className="display-md">
-              Coming in <Tbc>term</Tbc>: STEPS Coaching
+              Coming in the summer term 2027: STEPS Coaching
             </h2>
             <div className="prose">
               <p>

@@ -1,7 +1,6 @@
 import PageHeader from '../../components/ui/PageHeader';
 import Quote from '../../components/ui/Quote';
 import LogoStrip from '../../components/ui/LogoStrip';
-import Tbc, { orTbc } from '../../components/ui/Tbc';
 import EnquiryForm from '../../components/forms/EnquiryForm';
 import Link from 'next/link';
 import { SITE } from '../../lib/site';
@@ -42,9 +41,6 @@ export default function PartnerPage() {
         }
       >
         <a href="#conversation" className="btn-primary">Start a conversation</a>
-        <span className={s.muted} style={{ alignSelf: 'center' }}>
-          Proposal (PDF): <Tbc>to be supplied</Tbc>
-        </span>
       </PageHeader>
 
       <section className="section" aria-labelledby="who-title">
@@ -82,9 +78,6 @@ export default function PartnerPage() {
               conflict escalates, and with those already affected by violence or bereavement. It reaches young people
               who don&apos;t engage with traditional services, and it gives schools and partners a shared, practical
               language for conflict.
-            </p>
-            <p>
-              <Tbc>Before launch, add one sentence linking to the specific priorities of the plan you’re approaching</Tbc>
             </p>
           </div>
         </div>
@@ -125,8 +118,7 @@ export default function PartnerPage() {
               <p className={s.rowBody}>
                 In a typical secondary school, The Full Framework reaches around 800 people over three years: pupils
                 at the performance, families at the premiere, staff, and new Year 7s who watch the film. That works
-                out at under £12 per person reached, and £600 for each young person in the core group.{' '}
-                <Tbc>Recalculate these figures once prices are final</Tbc>
+                out at under £12 per person reached, and £600 for each young person in the core group.
               </p>
             </li>
             <li className={s.row}>
@@ -168,7 +160,7 @@ export default function PartnerPage() {
               </p>
             </div>
             <div className={s.proof} style={{ alignSelf: 'start' }}>
-              <Quote {...QUOTES.greenwichAchieved} size="sm" />
+              <Quote {...QUOTES.jonGuymerShort} size="sm" />
             </div>
           </div>
           <div style={{ marginTop: 56 }}>
@@ -183,7 +175,7 @@ export default function PartnerPage() {
           <p className="text-lg text-muted" style={{ marginBottom: 32 }}>
             Many of our partnerships begin with a visit to a session or a short presentation to your team. Tell us a
             little about what you&apos;re working towards, and Jermaine will respond personally within{' '}
-            {orTbc(SITE.partnerResponseTime, 'five working days')}.
+            {SITE.partnerResponseTime}.
           </p>
           <EnquiryForm
             formType="partner"
@@ -194,7 +186,7 @@ export default function PartnerPage() {
               body: (
                 <>
                   <p>
-                    He will respond personally within {orTbc(SITE.partnerResponseTime, 'five working days')}, using
+                    He will respond personally within {SITE.partnerResponseTime}, using
                     the email address you gave us.
                   </p>
                   <p>

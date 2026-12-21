@@ -2,7 +2,6 @@ import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import Quote from '../../components/ui/Quote';
 import EnquiryForm from '../../components/forms/EnquiryForm';
-import Tbc, { orTbc } from '../../components/ui/Tbc';
 import { SITE } from '../../lib/site';
 import { QUOTES } from '../../lib/quotes';
 import s from '../inner.module.css';
@@ -22,7 +21,7 @@ const TRUST = [
 ];
 
 export default function BookPage() {
-  const reply = orTbc(SITE.bookResponseTime, 'two working days');
+  const reply = SITE.bookResponseTime;
   return (
     <>
       <PageHeader
@@ -41,22 +40,22 @@ export default function BookPage() {
           <div className={s.cols}>
             <div className={`${s.proof} ${s.bookBox}`}>
               <h3 className="display-sm">Book a call</h3>
-              <p className={s.muted}>Pick a 20-minute slot to talk it through with Jermaine.</p>
+              <p className={s.muted}>{SITE.schedulingUrl ? 'Pick a 20-minute slot' : 'Email us to arrange a 20-minute call'} to talk it through with Jermaine.</p>
               {SITE.schedulingUrl ? (
                 <a href={SITE.schedulingUrl} className="btn-primary" target="_blank" rel="noopener noreferrer">
                   Choose a time (opens in a new tab)
                 </a>
               ) : (
-                <p><Tbc>Scheduling tool: Calendly or Acuity, once the account is set up</Tbc></p>
+                <a className="btn-primary" href={`mailto:${SITE.email}?subject=Arrange%20a%20call`}>Request a call</a>
               )}
             </div>
             <div className={`${s.proof} ${s.bookBox}`}>
               <h3 className="display-sm">Send an enquiry</h3>
               <p className={s.muted}>
                 Fill in the form below. Prefer to talk? Call{' '}
-                {SITE.phone ? <a className="inline-link" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> : <Tbc>phone</Tbc>}{' '}
+                <a className="inline-link" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>{' '}
                 or email{' '}
-                {SITE.email ? <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a> : <Tbc>email</Tbc>}.
+                <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
               </p>
               <a href="#enquiry" className="btn-ghost">Go to the form</a>
             </div>
@@ -90,7 +89,7 @@ export default function BookPage() {
           </div>
           <aside className={s.aside} aria-label="Why book with us">
             <div className={s.proof}>
-              <Quote {...QUOTES.greenwichAchieved} size="sm" />
+              <Quote {...QUOTES.markPrince} size="sm" />
             </div>
             <div className={s.proof}>
               <ul className="prose">
@@ -108,8 +107,7 @@ export default function BookPage() {
           <h2 id="funding-title" className="display-md" style={{ marginBottom: 20 }}>Funding</h2>
           <div className="prose">
             <p>
-              Many schools fund our work through{' '}
-              <Tbc>pupil premium, PSHE budgets or local violence reduction funding: confirm which before publishing</Tbc>.
+              Schools often fund our work through pupil premium, PSHE or personal development budgets, or local violence reduction funding.
               If you&apos;re applying for funding, your school or trust can apply as lead, with Learn 2 Live Legacy as
               delivery partner. We&apos;re happy to support your bid with a costed outline and evaluation plan.
             </p>

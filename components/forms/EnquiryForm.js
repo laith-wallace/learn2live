@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { submitForm } from '../../app/actions/contact';
 import { FORMS } from '../../lib/forms';
 import { SITE } from '../../lib/site';
-import Tbc from '../ui/Tbc';
 import styles from './Form.module.css';
 
 const INITIAL = { ok: null, attempt: 0 };
@@ -21,17 +20,10 @@ function SubmitButton({ label }) {
 }
 
 function ContactFallback() {
-  if (SITE.email) {
-    return (
-      <>
-        email us at{' '}
-        <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      </>
-    );
-  }
   return (
     <>
-      email us at <Tbc>Email</Tbc>
+      email us at{' '}
+      <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </>
   );
 }

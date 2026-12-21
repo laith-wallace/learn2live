@@ -3,7 +3,6 @@ import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import Quote from '../../components/ui/Quote';
 import CtaBand from '../../components/ui/CtaBand';
-import Tbc from '../../components/ui/Tbc';
 import YouTubeFacade from '../../components/shared/YouTubeFacade/YouTubeFacade';
 import { SITE } from '../../lib/site';
 import { QUOTES } from '../../lib/quotes';
@@ -53,22 +52,31 @@ export default function OurSonPage() {
             <div className="prose text-lg">
               <p>
                 A father and son who love each other and can&apos;t say so. A household held together by pride and
-                silence. A truth buried long enough to become a wound. Our Son follows a family in{' '}
-                <Tbc>city/setting</Tbc> as old secrets surface and both men must decide whether to keep defending
+                silence. A truth buried long enough to become a wound. Our Son follows a family as old secrets surface and both men must decide whether to keep defending
                 themselves or risk being honest.
               </p>
               <p>
                 It is a story about masculinity, inheritance and the courage it takes to forgive, and to be forgiven.
                 Young audiences recognise it immediately. Adults often recognise it more slowly, and more painfully.
               </p>
+              <h2 className="display-sm">Content guidance</h2>
+              <p>
+                Our Son explores family conflict, fatherhood, pride and a family secret kept for too long.
+                It includes raised voices, emotionally intense scenes, references to violence and some strong language.
+                It touches on grief, absence and forgiveness, which some young people may find difficult,
+                especially those who have been bereaved or affected by violence.
+              </p>
+              <p>
+                We share full guidance with every school before the performance, so staff can prepare young people
+                and arrange support, and a Q&amp;A with the cast follows every performance.
+              </p>
             </div>
           </div>
           <dl className={`${s.proof} ${s.aside}`} aria-label="About the performance">
             {[
-              ['Running time', <Tbc key="r">minutes</Tbc>],
+              ['Running time', '60 minutes, followed by a Q&A'],
               ['Suitable for', 'Ages 13 and up'],
-              ['Cast', <><Tbc>number</Tbc> professional actors</>],
-              ['Content guidance', <Tbc key="c">themes to note, e.g. family conflict, strong language</Tbc>],
+              ['Cast', '4 professional actors'],
             ].map(([k, v]) => (
               <div key={k} className={s.row} style={{ gridTemplateColumns: '1fr', padding: '14px 0' }}>
                 <dt className={s.rowTitle}>{k}</dt>
@@ -124,7 +132,8 @@ export default function OurSonPage() {
               can also be booked on its own, followed by a Q&amp;A.
             </p>
             <p>
-              <Tbc>Venues and dates, once confirmed</Tbc>
+              To bring Our Son to your school, theatre or venue,{' '}
+              <Link href="/book?enquiry=our-son#enquiry" className="inline-link">get in touch</Link>.
             </p>
           </div>
         </div>
@@ -144,9 +153,6 @@ export default function OurSonPage() {
             <p>
               A free resource pack supports the performance, with pre-show discussion prompts, character and theme
               work for AQA Drama live theatre evaluation, and a follow-up lesson on conflict and forgiveness.
-            </p>
-            <p>
-              Resource pack: <Tbc>PDF to be supplied</Tbc>
             </p>
           </div>
           <p className={s.note}>Our Son is produced by Final Call Productions.</p>

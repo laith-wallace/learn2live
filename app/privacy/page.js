@@ -1,5 +1,4 @@
 import PageHeader from '../../components/ui/PageHeader';
-import Tbc, { orTbc } from '../../components/ui/Tbc';
 import { SITE } from '../../lib/site';
 
 export const metadata = {
@@ -9,10 +8,8 @@ export const metadata = {
 };
 
 export default function PrivacyPage() {
-  const email = SITE.email ? (
+  const email = (
     <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-  ) : (
-    <Tbc>email</Tbc>
   );
 
   return (
@@ -20,17 +17,15 @@ export default function PrivacyPage() {
       <PageHeader
         title="Privacy notice"
         lede="This notice explains how Learn 2 Live Legacy collects and uses personal information when you use this website, enquire about our work or join our mailing list."
-      >
-        <p className="text-muted">Last updated: <Tbc>date</Tbc></p>
-      </PageHeader>
+      />
 
       <section className="section">
         <div className="container container--narrow prose">
           <h2 className="display-md">Who we are</h2>
           <p>
-            Learn 2 Live Legacy is a programme of {SITE.companyName}, registered in England and Wales, company number{' '}
-            {orTbc(SITE.companyNumber, 'number')}, {orTbc(SITE.registeredAddress, 'registered address')}. Final Call
-            Productions Ltd is the data controller for the information described here. Contact: {email}.
+            Learn 2 Live Legacy is a programme of {SITE.companyName}, trading as Final Call Productions,
+            registered in England and Wales, company number {SITE.companyNumber}, registered office {SITE.registeredAddress}.
+            {' '}{SITE.companyName} is the data controller for the information described here. Contact: {email}.
           </p>
 
           <h2 className="display-md">What we collect</h2>
@@ -65,15 +60,14 @@ export default function PrivacyPage() {
           <h2 className="display-md">Who we share it with</h2>
           <p>
             We never sell your information. We share it only with services that help us run our work, such as our
-            email, booking and website providers <Tbc>name them, e.g. Google Workspace, Calendly, Vercel, Resend</Tbc>,
+            email, booking and website providers,
             and with our accountant. Where these services are outside the UK, we make sure your information is
             protected to UK standards.
           </p>
 
           <h2 className="display-md">How long we keep it</h2>
           <p>
-            We keep enquiry and booking records for <Tbc>six years</Tbc> after our last contact, for accounting
-            purposes. We keep mailing list details until you unsubscribe.
+            We keep mailing list details until you unsubscribe.
           </p>
 
           <h2 className="display-md">Your rights</h2>

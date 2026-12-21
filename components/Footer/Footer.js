@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { SITE, FOOTER_LINKS } from '../../lib/site';
-import { orTbc } from '../ui/Tbc';
 import EnquiryForm from '../forms/EnquiryForm';
 import styles from './Footer.module.css';
 
@@ -14,18 +13,10 @@ export default function Footer() {
             <p className={styles.tagline}>{SITE.tagline}</p>
             <ul className={styles.contact}>
               <li>
-                {SITE.email ? (
-                  <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-                ) : (
-                  orTbc(null, 'Email')
-                )}
+                <a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </li>
               <li>
-                {SITE.phone ? (
-                  <a className="inline-link" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
-                ) : (
-                  orTbc(null, 'Phone')
-                )}
+                <a className="inline-link" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
               </li>
               <li>{SITE.location}</li>
             </ul>
@@ -58,8 +49,8 @@ export default function Footer() {
         </div>
 
         <p className={styles.legal}>
-          Learn 2 Live Legacy is a programme of {SITE.companyName}, registered in England and Wales, company
-          number {orTbc(SITE.companyNumber, 'number')}. <span className={styles.legalNote}>{orTbc(null, 'Confirm wording with your accountant before launch')}</span>
+          Learn 2 Live Legacy is a programme of {SITE.companyName}, trading as Final Call Productions.
+          Registered in England and Wales, company number {SITE.companyNumber}. Registered office: {SITE.registeredAddress}.
         </p>
       </div>
     </footer>

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import PageHeader from '../../components/ui/PageHeader';
 import CaseStudyCard from '../../components/ui/CaseStudyCard';
 import Quote from '../../components/ui/Quote';
-import Tbc from '../../components/ui/Tbc';
 import { getCaseStudy } from '../../lib/case-studies';
 import { QUOTES } from '../../lib/quotes';
 import s from '../inner.module.css';
@@ -28,7 +27,7 @@ const OFFERS = [
   {
     title: 'For parents and carers',
     body: 'An evening session on talking with teenagers about conflict, pride and safety, and how to stay connected when they pull away.',
-    price: <>From £<Tbc>price</Tbc></>,
+    price: '£500',
   },
   {
     title: 'Bespoke training',
@@ -70,7 +69,7 @@ export default function TrainingPage() {
               <Link href="/book?enquiry=training#enquiry" className="btn-primary">Enquire about training</Link>
             </div>
             <div className={s.proof}>
-              <Quote {...QUOTES.greenwichReminding} size="sm" />
+              <Quote {...QUOTES.steveChalkeShort} size="sm" />
             </div>
             <CaseStudyCard study={getCaseStudy('what-we-carry')} />
           </aside>
