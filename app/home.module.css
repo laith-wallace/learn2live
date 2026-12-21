@@ -186,6 +186,8 @@
   white-space: nowrap;
 }
 
+.fee { font: 600 1rem var(--font-body); }
+
 .wayPriceLabel {
   font-family: var(--font-body);
   font-size: 0.9rem;

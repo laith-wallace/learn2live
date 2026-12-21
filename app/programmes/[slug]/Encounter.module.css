@@ -1,0 +1,78 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--nav-height);
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  inset: var(--nav-height) 0 0 30%;
+  mask-image: linear-gradient(to right, transparent, black 43%);
+}
+
+.stage img { object-fit: cover; object-position: right bottom; }
+
+.intro {
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 46vw, 780px);
+  padding-block: 60px;
+}
+
+.intro > div { max-width: min(46vw, 510px); }
+.intro h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); letter-spacing: -0.04em; }
+.intro h1 span { display: block; }
+.intro p { margin-block: 24px 32px; max-width: 40ch; }
+
+.pair, .keynote {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+
+.keynote { grid-template-columns: 1.4fr 1fr; }
+.pair img, .keynote img { width: 100%; height: auto; }
+.pair figcaption, .keynote figcaption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.copy { display: grid; gap: 22px; justify-items: start; }
+.copy h2 { text-wrap: balance; }
+.copy > p { color: var(--text-muted); }
+.facts { width: 100%; border-top: 1px solid var(--border-strong); }
+.facts div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.facts dt { color: var(--text-muted); }
+.facts dd { font-weight: 600; }
+
+@media (min-width: 801px) and (max-width: 1150px) {
+  .stage {
+    left: 16%;
+    mask-image: linear-gradient(to right, transparent 16%, black 58%);
+  }
+}
+
+@media (max-width: 800px) {
+  .stage {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 3 / 2;
+    mask-image: none;
+  }
+  .intro { min-height: auto; padding-block: 28px 48px; }
+  .intro > div { max-width: none; }
+  .intro h1 { font-size: clamp(2.35rem, 10vw, 4.5rem); }
+  .intro h1 span { display: inline; }
+  .pair, .keynote { grid-template-columns: minmax(0, 1fr); }
+  .keynote > figure { grid-row: 1; }
+  .keynote img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 48%; }
+}

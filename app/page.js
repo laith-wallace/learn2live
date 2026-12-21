@@ -161,7 +161,9 @@ export default function Home() {
                 </h3>
                 <p className={styles.waySummary}>{p.summary}</p>
                 <p className={styles.wayPrice}>
-                  <span className={styles.wayPriceLabel}>From</span> {p.priceFrom}
+                  {p.priceLabel ? <span className={styles.fee}>{p.priceLabel}</span> : (
+                    <><span className={styles.wayPriceLabel}>From</span> {p.priceFrom}</>
+                  )}
                 </p>
                 <Link href={`/programmes/${p.slug}`} className="arrow-link">
                   Find out more<span className="sr-only"> about {p.name}</span>
