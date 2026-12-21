@@ -316,3 +316,11 @@
 @media (max-width: 760px) {
   .manifesto, .principles { grid-template-columns: minmax(0, 1fr); }
 }
+
+.caseHero {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
