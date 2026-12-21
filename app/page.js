@@ -1,9 +1,10 @@
-import BbcInterview from '../components/BbcInterview';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '../lib/site';
 import { PROGRAMMES } from '../lib/programmes';
 import { QUOTES } from '../lib/quotes';
+import BbcInterview from '../components/BbcInterview';
+import EventGallery from '../components/EventGallery';
 import Quote from '../components/ui/Quote';
 import LogoStrip from '../components/ui/LogoStrip';
 import CtaBand from '../components/ui/CtaBand';
@@ -213,6 +214,8 @@ export default function Home() {
           <Link href="/impact" className="btn-ghost">See our impact</Link>
         </div>
       </section>
+
+      <EventGallery />
 
       <CtaBand
         title="Bring the work to your young people."
