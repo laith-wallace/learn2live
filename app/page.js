@@ -199,12 +199,8 @@ export default function Home() {
             <h2 id="notice-title" className="display-lg">What people notice</h2>
           </div>
           <div className={styles.quotes}>
-            <div className={styles.quoteFeature}>
-              <Quote {...QUOTES.markPrince} size="lg" />
-            </div>
-            <div className={styles.quoteStack}>
-              <Quote {...QUOTES.steveChalkeShort} size="sm" />
-            </div>
+            <Quote {...QUOTES.markPrince} size="lg" />
+            <Quote {...QUOTES.steveChalkeShort} />
           </div>
           <div className={styles.logos}>
             <LogoStrip />

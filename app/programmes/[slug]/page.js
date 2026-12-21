@@ -106,9 +106,7 @@ export default async function ProgrammePage({ params }) {
               <Link href={bookHref} className="btn-primary">Book {p.name}</Link>
             </div>
             {quote ? (
-              <div className={s.proof}>
-                <Quote {...quote} size="sm" />
-              </div>
+              <Quote {...quote} size="sm" />
             ) : null}
             {study ? <CaseStudyCard study={study} /> : null}
           </aside>

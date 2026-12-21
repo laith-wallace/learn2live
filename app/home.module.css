@@ -209,16 +209,8 @@
 .quotes {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
+  gap: 24px;
   margin-bottom: 56px;
-}
-
-.quoteStack {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding-left: clamp(0px, 3vw, 40px);
-  border-left: 1px solid var(--border);
 }
 
 .logos { margin-bottom: 40px; }
@@ -277,7 +269,6 @@
   .scene { aspect-ratio: 3 / 2; }
   .story, .split, .quotes { grid-template-columns: 1fr; }
   .way { grid-template-columns: 1fr; gap: 10px; }
-  .quoteStack { padding-left: 0; border-left: none; padding-top: 32px; border-top: 1px solid var(--border); }
 }
 
 @media (max-width: 700px) {
