@@ -22,43 +22,46 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.78) 32%, rgb(10 10 10 / 0.25) 58%, rgb(10 10 10 / 0) 75%),
+    linear-gradient(90deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.86) 32%, rgb(10 10 10 / 0.68) 48%, rgb(10 10 10 / 0.08) 64%, rgb(10 10 10 / 0) 75%),
     linear-gradient(0deg, rgb(10 10 10 / 0.85) 0%, rgb(10 10 10 / 0) 34%);
 }
 
 .heroInner {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: clamp(40px, 7vh, 88px);
+  justify-content: space-between;
+  gap: 40px;
   width: 100%;
   padding-top: clamp(40px, 8vh, 96px);
   padding-bottom: clamp(24px, 4vh, 40px);
 }
 
 .heroText {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 600px;
+  display: grid;
+  gap: 24px;
+  margin-block: auto;
+  max-width: 610px;
 }
 
 .heroTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.9rem, 3.2vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  font: 700 clamp(3rem, 5.35vw, 5rem)/1.04 var(--font-display);
+  letter-spacing: -0.04em;
 }
 
-.heroHello { display: block; margin-bottom: 0.15em; }
+.heroTitle span { display: block; color: var(--accent); }
+.heroLede { max-width: 42ch; }
+.heroText .actions { gap: 12px 28px; }
 
-.heroLede {
-  color: var(--white);
-  opacity: 0.86;
-  max-width: 52ch;
+.trailer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
+
+.trailer:hover, .trailer:focus-visible { color: var(--accent); }
 
 .heroFoot {
   display: flex;
@@ -88,60 +91,69 @@
 
 .heroCredit { font-size: 0.8rem; color: var(--text-muted); }
 
-/* Tall or narrow screens (phones, tablets, portrait windows): Jermaine fills
-   the top of the frame and the words sit below him on the shaded floor. */
-@media (max-width: 1100px), (max-aspect-ratio: 5/4) {
-  .heroPhoto { object-position: 66% 0%; }
-  .heroShade {
-    background:
-      linear-gradient(0deg, rgb(10 10 10 / 1) 0%, rgb(10 10 10 / 0.94) 42%, rgb(10 10 10 / 0.35) 66%, rgb(10 10 10 / 0.1) 100%);
-  }
-  .heroInner { gap: 32px; }
-}
-
-/* Phones: the photo gets the top of the screen to itself, so the words
-   never cover Jermaine's face. They start where the photo fades out. */
-@media (max-width: 700px) {
-  .heroPhoto {
-    bottom: auto !important;
-    height: 62svh !important;
-    object-position: 70% 0%;
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .hero { --frame: clamp(300px, 55svh, 760px); }
+  .heroPhoto, .heroShade {
+    top: var(--nav-height) !important;
+    height: var(--frame) !important;
+    object-position: 70% 25%;
   }
   .heroShade {
-    bottom: auto;
-    height: 62svh;
-    background: linear-gradient(0deg, rgb(10 10 10 / 1) 0%, rgb(10 10 10 / 0.6) 22%, rgb(10 10 10 / 0) 45%);
+    background: linear-gradient(0deg, var(--black), rgb(10 10 10 / 0.7) 24%, transparent 58%);
   }
-  .heroInner { padding-top: calc(62svh - var(--nav-height) - 96px); }
+  .heroInner { gap: 32px; padding-top: calc(var(--frame) * 0.7); }
+  .heroText { gap: 18px; }
+  .heroTitle { font-size: clamp(2.25rem, 11.6vw, 4.75rem); }
   .heroFoot { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
-/* ── Audiences ─────────────────────────────────── */
-.audiences {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
+@media (max-width: 500px) {
+  .heroText .actions { gap: 8px 16px; }
+  .actions a { font-size: 0.875rem; }
+  .actions :global(.btn-primary) { padding: 12px 14px; }
+  .trailer { gap: 6px; }
+  .heroLede { font-size: 1rem; }
 }
 
-.audiences li { border-bottom: 1px solid var(--border); }
-.audiences li:nth-child(odd) { border-right: 1px solid var(--border); }
+/* Audience photographs share a baseline with each other, as do the links. */
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 22px;
+}
 
 .audience {
   display: flex;
   flex-direction: column;
   gap: 12px;
   height: 100%;
-  padding: 32px 32px 32px 0;
-  transition: background var(--duration-fast) var(--ease-out);
 }
 
-.audiences li:nth-child(even) .audience { padding-left: 32px; padding-right: 0; }
+.audiencePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
 
-.audience p { color: var(--text-muted); max-width: 46ch; flex: 1; }
+.audiencePhoto img {
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.audience p { color: var(--text-muted); font-size: 1rem; flex: 1; }
 
 @media (hover: hover) and (pointer: fine) {
   .audience:hover h3 { color: var(--accent); }
   .audience:hover :global(.arrow-link) { gap: 12px; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .audience:hover img { transform: scale(1.045); }
+}
+
+@media (max-width: 1050px) {
+  .audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ── Three ways ────────────────────────────────── */
@@ -151,9 +163,17 @@
   display: grid;
   grid-template-columns: minmax(180px, 1fr) minmax(0, 2.2fr) auto auto;
   gap: 16px 40px;
-  align-items: baseline;
+  align-items: center;
   padding: 32px 0;
   border-bottom: 1px solid var(--border);
+}
+
+.number {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font: 600 0.875rem var(--font-body);
+  letter-spacing: 0.1em;
 }
 
 .waySummary { color: var(--text-muted); }
@@ -204,6 +224,34 @@
 .logos { margin-bottom: 40px; }
 
 /* ── Why ───────────────────────────────────────── */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.story figcaption { margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+.scene { position: relative; aspect-ratio: 1; }
+.scene img { object-fit: cover; }
+.confrontation { display: none; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .confrontation {
+      display: block;
+      animation: reconcile linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 75%;
+    }
+  }
+}
+
+@keyframes reconcile {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 .why {
   margin: 32px 0 36px;
   display: flex;
@@ -226,13 +274,21 @@
 
 /* ── Responsive ────────────────────────────────── */
 @media (max-width: 900px) {
-  .split, .quotes { grid-template-columns: 1fr; }
+  .scene { aspect-ratio: 3 / 2; }
+  .story, .split, .quotes { grid-template-columns: 1fr; }
   .way { grid-template-columns: 1fr; gap: 10px; }
   .quoteStack { padding-left: 0; border-left: none; padding-top: 32px; border-top: 1px solid var(--border); }
 }
 
 @media (max-width: 700px) {
-  .audiences { grid-template-columns: 1fr; }
-  .audiences li:nth-child(odd) { border-right: none; }
-  .audience, .audiences li:nth-child(even) .audience { padding: 28px 0; }
+  .audiences { grid-template-columns: 1fr; gap: 0; }
+  .audience {
+    display: grid;
+    grid-template-columns: min(24vw, 100px) 1fr;
+    gap: 8px 16px;
+    border-top: 1px solid var(--border);
+    padding-block: 24px;
+  }
+  .audiencePhoto { grid-row: 1 / 4; aspect-ratio: 4 / 5; margin: 0; }
+  .audience p { line-height: 1.5; }
 }

@@ -19,25 +19,29 @@ export const metadata = {
 const AUDIENCES = [
   {
     title: 'Schools and alternative provision',
-    text: 'Theatre-led programmes for Key Stages 3 and 4, built for real classrooms, including pupils who find school hardest.',
+    image: '/Our Son Photo Gallery/Our Son-132.jpg',
+    text: 'Theatre workshops for pupils in Key Stages 3 and 4.',
     href: '/programmes',
     cta: 'Programmes',
   },
   {
     title: 'Local authorities and violence reduction units',
-    text: 'A forgiveness-centred approach to serious youth violence, with clear delivery, safeguarding and evaluation.',
+    image: '/images/our-son/our-son-q-and-a.jpg',
+    text: 'Youth violence prevention programmes with safeguarding and evaluation.',
     href: '/programmes',
     cta: 'Programmes',
   },
   {
     title: 'Churches and community groups',
-    text: 'Performances, workshops and conversations that help families and congregations carry grief and conflict differently.',
+    image: '/Our Son Photo Gallery/Our Son-41.jpg',
+    text: 'Performances and conversations about grief and conflict.',
     href: '/speaking',
     cta: 'Speaking',
   },
   {
     title: 'Conferences and events',
-    text: 'Keynotes and performance pieces that move a room and leave it thinking.',
+    image: '/images/jermaine-restoration-revolution-keynote.jpg',
+    text: 'Keynotes and spoken word performances by Jermaine Wong.',
     href: '/speaking',
     cta: 'Speaking',
   },
@@ -60,16 +64,21 @@ export default function Home() {
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroText}>
             <h1 id="hero-title" className={styles.heroTitle}>
-              <span className={styles.heroHello}>Hi, I&rsquo;m Jermaine Wong.</span>{' '}
-              I help young people deal with anger and hurt through theatre, film and spoken word.
+              <span>Forgiveness</span> over retaliation.
             </h1>
             <p className={`text-lg ${styles.heroLede}`}>
-              Learn 2 Live Legacy uses theatre, film and spoken word to help young people respond to harm with
-              forgiveness instead of retaliation, and to find out who they are beyond the pain they carry.
+              I’m Jermaine Wong. I use theatre, film and spoken word to help young people
+              deal with anger and hurt.
             </p>
-            <div className="btn-row">
+            <div className={`btn-row ${styles.actions}`}>
               <Link href="/book" className="btn-primary">Book a programme</Link>
-              <Link href="/our-son#trailer" className="btn-ghost">Watch the trailer</Link>
+              <Link href="/our-son#trailer" className={styles.trailer}>
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" />
+                  <path fill="currentColor" d="M13 10v12l9-6z" />
+                </svg>
+                Watch the trailer
+              </Link>
             </div>
           </div>
           <div className={styles.heroFoot}>
@@ -82,8 +91,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why this work exists */}
+      <section className="section" aria-labelledby="why-title">
+        <div className={`container ${styles.story}`}>
+          <figure>
+            <div className={styles.scene}>
+              <Image src="/images/our-son/our-son-embrace.jpg" fill sizes="(max-width: 900px) 100vw, 550px"
+                alt="Two actors embrace on stage in Our Son" />
+              <Image src="/images/our-son/our-son-face-off.jpg" fill sizes="(max-width: 900px) 100vw, 550px"
+                className={styles.confrontation} alt="" />
+            </div>
+            <figcaption>Our Son · Ashley Bloom Photography</figcaption>
+          </figure>
+          <div>
+            <h2 id="why-title" className="display-lg">Why this work exists</h2>
+            <div className={styles.why}>
+              <p>
+                In October 2023, my son Keelen was killed. Two weeks earlier, I had finished writing a play about a
+                father, a son and forgiveness. I did not write Our Son because of what happened to us. But what
+                happened to us is why I will spend the rest of my life taking it to young people.
+              </p>
+              <p>
+                For nearly 30 years I taught in inner-city London schools. I have seen what pain does when nobody
+                helps a young person carry it. I have also seen what happens when they are given a story, a stage and
+                a different choice.
+              </p>
+              <p className={styles.signature}>Jermaine Wong, Founder</p>
+            </div>
+            <Link href="/about#jermaine" className="btn-ghost">Read Jermaine&apos;s story</Link>
+          </div>
+        </div>
+      </section>
+
       {/* Who are you? */}
-      <section className="section" aria-labelledby="audiences-title">
+      <section className="section section--surface" aria-labelledby="audiences-title">
         <div className="container">
           <div className="section-head">
             <h2 id="audiences-title" className="display-lg">Who are you?</h2>
@@ -92,6 +133,9 @@ export default function Home() {
             {AUDIENCES.map((a) => (
               <li key={a.title}>
                 <Link href={a.href} className={styles.audience}>
+                  <span className={styles.audiencePhoto}>
+                    <Image src={a.image} alt="" fill sizes="(max-width: 700px) 100px, (max-width: 1050px) 44vw, 255px" />
+                  </span>
                   <h3 className="display-sm">{a.title}</h3>
                   <p>{a.text}</p>
                   <span className="arrow-link" aria-hidden="true">{a.cta}</span>
@@ -103,15 +147,18 @@ export default function Home() {
       </section>
 
       {/* Three ways to work with us */}
-      <section className="section section--surface" aria-labelledby="ways-title">
+      <section className="section" aria-labelledby="ways-title">
         <div className="container">
           <div className="section-head">
             <h2 id="ways-title" className="display-lg">Three ways to work with us</h2>
           </div>
           <ol className={styles.ways}>
-            {PROGRAMMES.map((p) => (
+            {PROGRAMMES.map((p, index) => (
               <li key={p.slug} className={styles.way}>
-                <h3 className="display-md">{p.name}</h3>
+                <h3 className="display-md">
+                  <span className={styles.number} aria-hidden="true">0{index + 1}</span>
+                  {p.name}
+                </h3>
                 <p className={styles.waySummary}>{p.summary}</p>
                 <p className={styles.wayPrice}>
                   <span className={styles.wayPriceLabel}>From</span> {p.priceFrom}
@@ -133,14 +180,15 @@ export default function Home() {
       <section className="section" aria-labelledby="our-son-title">
         <div className={`container ${styles.split}`}>
           <div className={styles.splitText}>
-            <h2 id="our-son-title" className="display-lg">Our Son</h2>
+            <p className="kicker">The play</p>
+            <h2 id="our-son-title" className="display-xl">Our Son</h2>
             <p className="text-lg text-muted">
               A father. A son. Pride, silence and the words that never got said. Our Son is a play about fatherhood
               and forgiveness, and it sits at the heart of everything we do.
             </p>
             <Link href="/our-son" className="btn-ghost">About the play</Link>
           </div>
-          <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" />
+          <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" poster="/images/our-son/our-son-sofa-black-white.jpg" />
         </div>
       </section>
 
@@ -162,27 +210,6 @@ export default function Home() {
             <LogoStrip />
           </div>
           <Link href="/impact" className="btn-ghost">See our impact</Link>
-        </div>
-      </section>
-
-      {/* Why this work exists */}
-      <section className="section" aria-labelledby="why-title">
-        <div className="container container--narrow">
-          <h2 id="why-title" className="display-lg">Why this work exists</h2>
-          <div className={styles.why}>
-            <p>
-              In October 2023, my son Keelen was killed. Two weeks earlier, I had finished writing a play about a
-              father, a son and forgiveness. I did not write Our Son because of what happened to us. But what
-              happened to us is why I will spend the rest of my life taking it to young people.
-            </p>
-            <p>
-              For nearly 30 years I taught in inner-city London schools. I have seen what pain does when nobody
-              helps a young person carry it. I have also seen what happens when they are given a story, a stage and
-              a different choice.
-            </p>
-            <p className={styles.signature}>Jermaine Wong, Founder</p>
-          </div>
-          <Link href="/about#jermaine" className="btn-ghost">Read Jermaine&apos;s story</Link>
         </div>
       </section>
 

@@ -40,7 +40,9 @@ export default function TrainingPage() {
   return (
     <>
       <PageHeader
-        title="Training for the adults who hold the line"
+        landscape
+        photo="/Our Son Photo Gallery/Our Son-41.jpg"
+        title={<>Training for the adults who <span className="text-accent">hold the line</span></>}
         lede="Young people learn how to handle conflict from the adults around them. Our training gives staff, youth workers and parents a calm, shared approach to the moments that test everyone."
       >
         <Link href="/book?enquiry=training#enquiry" className="btn-primary">Enquire about training</Link>

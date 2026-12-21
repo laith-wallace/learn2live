@@ -32,7 +32,9 @@ export default function OurSonPage() {
   return (
     <>
       <PageHeader
-        title="Our Son"
+        landscape
+        photo="/images/our-son/our-son-face-off.jpg"
+        title={<>Our <span className="text-accent">Son</span></>}
         lede="A play about fathers, sons, and the truth that waits between them."
       >
         <Link href="/book?enquiry=our-son#enquiry" className="btn-primary">Book a performance</Link>
@@ -41,7 +43,7 @@ export default function OurSonPage() {
 
       <section className="section" id="trailer" aria-label="Trailer">
         <div className="container">
-          <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" />
+          <YouTubeFacade videoId={SITE.trailerVideoId} title="Our Son, trailer" poster="/images/our-son/our-son-sofa-black-white.jpg" />
         </div>
       </section>
 

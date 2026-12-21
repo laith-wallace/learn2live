@@ -126,7 +126,7 @@ ul, ol { list-style: none; }
 .prose > * + * { margin-top: 1.1em; }
 .prose p, .prose li { color: var(--text-muted); max-width: 68ch; }
 .prose strong { color: var(--text-primary); font-weight: 600; }
-.prose h2 { margin-top: 2em; }
+.prose h2:not(:first-child) { margin-top: 2em; padding-top: 32px; border-top: 1px solid var(--border); }
 .prose ul { display: grid; gap: 12px; }
 .prose ul li { padding-left: 22px; position: relative; }
 .prose ul li::before {
@@ -285,3 +285,20 @@ button.arrow-link {
 }
 
 main:focus { outline: none; }
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.kicker::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--accent);
+}

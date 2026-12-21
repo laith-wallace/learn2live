@@ -1,20 +1,22 @@
+import Image from 'next/image';
 import styles from './PageHeader.module.css';
 
-/**
- * Top of every inner page: H1, one lede paragraph, optional buttons.
- * `aside` takes an image or a quick-facts box shown beside the text.
- */
-export default function PageHeader({ title, lede, children, aside, note }) {
+export default function PageHeader({ title, lede, children, aside, photo, landscape, detail }) {
+  const layout = photo ? styles.feature : aside ? styles.split : styles.compact;
   return (
     <header className={styles.header}>
-      <div className={`container ${aside ? styles.split : ''}`}>
+      <div className={`container ${layout}`}>
         <div className={styles.text}>
-          {note ? <p className={styles.note}>{note}</p> : null}
-          <h1 className="display-xl">{title}</h1>
-          {lede ? <p className={`text-lg ${styles.lede}`}>{lede}</p> : null}
-          {children ? <div className={styles.actions}>{children}</div> : null}
+          <h1 className={`display-xl ${detail ? styles.detail : styles.title}`}>{title}</h1>
+          {lede && <p className={`text-lg ${styles.lede}`}>{lede}</p>}
+          {children && <div className={`btn-row ${styles.actions}`}>{children}</div>}
         </div>
-        {aside ? <div className={styles.aside}>{aside}</div> : null}
+        {photo && (
+          <div className={landscape ? styles.landscape : styles.photo}>
+            <Image src={photo} alt="" fill priority sizes="(max-width: 800px) 100vw, 600px" />
+          </div>
+        )}
+        {aside && <div>{aside}</div>}
       </div>
     </header>
   );

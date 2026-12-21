@@ -18,6 +18,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--accent-border); }
+  .card:hover .title { color: var(--accent); }
   .card:hover .more { gap: 12px; }
 }
 
@@ -37,14 +38,16 @@
 }
 
 .setting {
-  font-size: 0.88rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   font-weight: 600;
   color: var(--accent);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.3;
 }

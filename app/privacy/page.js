@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader
-        title="Privacy notice"
+        title={<><span className="text-accent">Privacy</span> notice</>}
         lede="This notice explains how Learn 2 Live Legacy collects and uses personal information when you use this website, enquire about our work or join our mailing list."
       />
 

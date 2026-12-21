@@ -24,11 +24,15 @@ export default function ImpactPage() {
   return (
     <>
       <PageHeader
-        title="What changes"
+        landscape
+        photo="/images/our-son/our-son-q-and-a.jpg"
+        title={<>What <span className="text-accent">changes</span></>}
         lede="We measure what matters to the people we work with: whether young people turn up, how they handle conflict, and what they say about themselves. We report what we find honestly, including where the evidence still needs to grow."
-      />
+      >
+        <a className="btn-primary" href="#cases">Explore case studies</a>
+      </PageHeader>
 
-      <section className="section" aria-labelledby="cases-title">
+      <section className="section" id="cases" aria-labelledby="cases-title">
         <div className="container">
           <div className="section-head">
             <h2 id="cases-title" className="display-lg">Case studies</h2>
