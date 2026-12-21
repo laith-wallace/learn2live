@@ -52,10 +52,29 @@
 
 .cite {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 14px;
   margin-top: auto;
   line-height: 1.45;
+}
+
+.portrait {
+  flex: none;
+  width: clamp(48px, 12vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  transform: translate(8%, 13%) scale(1.28);
+}
+
+.author {
+  display: grid;
+  gap: 4px;
 }
 
 .name {

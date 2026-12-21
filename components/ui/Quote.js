@@ -1,10 +1,11 @@
+import Image from 'next/image';
 import styles from './Quote.module.css';
 
 /**
  * Attributed quote. Every quote on the site carries a name and a role:
  * unattributed testimonials were removed at the content doc's request.
  */
-export default function Quote({ text, name, role, size = 'md' }) {
+export default function Quote({ text, name, role, portrait, size = 'md' }) {
   return (
     <figure className={`${styles.quote} ${styles[size] || ''}`}>
       <div className={styles.mark} aria-hidden="true">
@@ -16,8 +17,15 @@ export default function Quote({ text, name, role, size = 'md' }) {
         <p>{text}</p>
       </blockquote>
       <figcaption className={styles.cite}>
-        <span className={styles.name}>{name}</span>
-        {role ? <span className={styles.role}>{role}</span> : null}
+        {portrait && (
+          <span className={styles.portrait}>
+            <Image src={portrait} alt="" width={64} height={64} unoptimized />
+          </span>
+        )}
+        <span className={styles.author}>
+          <span className={styles.name}>{name}</span>
+          {role && <span className={styles.role}>{role}</span>}
+        </span>
       </figcaption>
     </figure>
   );
