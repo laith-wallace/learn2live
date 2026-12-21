@@ -1,3 +1,4 @@
+import BbcInterview from '../components/BbcInterview';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '../lib/site';
@@ -90,6 +91,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <BbcInterview />
 
       {/* Why this work exists */}
       <section className="section" aria-labelledby="why-title">
