@@ -1,5 +1,6 @@
 .feature {
-  background: linear-gradient(110deg, #a20b12, #730911 56%, var(--black));
+  background: var(--black);
+  border-block: 1px solid var(--border);
   padding-block: clamp(44px, 6vw, 88px);
 }
 
@@ -14,22 +15,7 @@
 .copy h2 { text-wrap: balance; line-height: 1.06; }
 .copy p { text-wrap: pretty; }
 
-.source {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-
-.source::before {
-  content: '';
-  width: 36px;
-  height: 2px;
-  background: var(--white);
-}
+.logo { filter: invert(1); }
 
 .player {
   position: relative;
@@ -70,7 +56,6 @@
 .error { padding: 16px; }
 
 @media (max-width: 850px) {
-  .feature { background: linear-gradient(155deg, #a20b12, #730911 50%, var(--black)); }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .copy { gap: 16px; }
 }

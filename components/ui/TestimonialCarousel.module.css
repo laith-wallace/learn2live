@@ -1,0 +1,56 @@
+.header, .controls, .picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.controls {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls strong { color: var(--accent); }
+
+.controls button, .picker button {
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.controls button {
+  border: 1px solid var(--border-strong);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 1.45rem;
+  width: 48px;
+  height: 48px;
+}
+
+.controls button:hover { color: var(--accent); border-color: currentColor; }
+
+.picker { gap: 8px; flex-wrap: wrap; }
+.picker button { border: none; flex: 1; }
+.picker button::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--border-strong);
+}
+.picker button:hover::before { background: var(--white); }
+.picker button[aria-current]::before { background: var(--accent); }
+
+@media (max-width: 540px) {
+  .controls { gap: 8px; }
+  .controls button { width: 44px; height: 44px; }
+  .controls span { display: none; }
+  .header h2 { font-size: clamp(1.4rem, 6.5vw, 2rem); }
+}

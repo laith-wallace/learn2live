@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import styles from './BbcInterview.module.css';
 
@@ -25,7 +26,7 @@ export default function BbcInterview() {
     <section className={styles.feature} id="bbc-interview" aria-labelledby="bbc-title">
       <div className={`container ${styles.layout}`}>
         <div className={styles.copy}>
-          <p className={styles.source}>BBC News</p>
+          <Image className={styles.logo} src="/logos/bbc.svg" alt="BBC" width={98} height={28} />
           <h2 id="bbc-title" className="display-lg">A father’s voice on knife crime</h2>
           <p>Jermaine speaks to the BBC about losing his son and why he believes preventing knife crime starts with how young people value life.</p>
         </div>

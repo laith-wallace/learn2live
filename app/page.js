@@ -2,10 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '../lib/site';
 import { PROGRAMMES } from '../lib/programmes';
-import { QUOTES } from '../lib/quotes';
+import { TESTIMONIALS } from '../lib/quotes';
 import BbcInterview from '../components/BbcInterview';
 import EventGallery from '../components/EventGallery';
-import Quote from '../components/ui/Quote';
+import TestimonialCarousel from '../components/ui/TestimonialCarousel';
 import LogoStrip from '../components/ui/LogoStrip';
 import CtaBand from '../components/ui/CtaBand';
 import YouTubeFacade from '../components/shared/YouTubeFacade/YouTubeFacade';
@@ -88,7 +88,6 @@ export default function Home() {
               <span className={styles.heroStoryLabel}>Jermaine Wong at The Restoration Revolution, London</span>
               <span className="arrow-link" aria-hidden="true">Read the story</span>
             </Link>
-            <p className={styles.heroCredit}>Photo: Becky Wood for SHiFT</p>
           </div>
         </div>
       </section>
@@ -198,22 +197,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What people notice */}
-      <section className="section section--surface" aria-labelledby="notice-title">
+      <div className="section section--surface" id="testimonials">
         <div className="container">
-          <div className="section-head">
-            <h2 id="notice-title" className="display-lg">What people notice</h2>
-          </div>
-          <div className={styles.quotes}>
-            <Quote {...QUOTES.markPrince} size="lg" />
-            <Quote {...QUOTES.steveChalkeShort} />
-          </div>
+          <TestimonialCarousel quotes={TESTIMONIALS} />
           <div className={styles.logos}>
             <LogoStrip />
           </div>
           <Link href="/impact" className="btn-ghost">See our impact</Link>
         </div>
-      </section>
+      </div>
 
       <EventGallery />
 
