@@ -66,7 +66,6 @@ export default function SpeakingPage() {
   return (
     <>
       <PageHeader
-        note="Speaking"
         photo="/images/jermaine-restoration-revolution-keynote.jpg"
         title={<><span className="text-accent">Jermaine Wong</span>, speaker</>}
         lede="Jermaine speaks with the authority of a father, the craft of a playwright and the clarity of an educator. His talks move people, and then they leave them with something to do."

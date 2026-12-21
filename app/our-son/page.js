@@ -32,7 +32,6 @@ export default function OurSonPage() {
   return (
     <>
       <PageHeader
-        note="Theatre"
         landscape
         photo="/images/our-son/our-son-face-off.jpg"
         title={<>Our <span className="text-accent">Son</span></>}

@@ -9,7 +9,6 @@
 }
 
 .title, .detail {
-  margin-top: 22px;
   text-wrap: balance;
   overflow-wrap: anywhere;
   letter-spacing: -0.035em;

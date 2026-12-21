@@ -14,7 +14,6 @@ export default function TrudyAnnPage() {
   return (
     <>
       <PageHeader
-        note="Theatre · In development"
         title={<>My Name Is <span className="text-accent">Trudy-Ann</span></>}
         lede="A play about grooming, harm and finding your voice. A new play by Jermaine Wong, in development."
       >

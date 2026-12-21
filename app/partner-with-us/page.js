@@ -32,7 +32,6 @@ export default function PartnerPage() {
   return (
     <>
       <PageHeader
-        note="Partner with us"
         title={<>We are not short of intervention. <span className="text-accent">We are short of space.</span></>}
         lede="Most responses to serious youth violence work on behaviour from the outside. Learn 2 Live Legacy works on what young people carry inside: the grief, pride and bitterness that so often come before harm. We are looking for partners to take that work from individual schools to whole boroughs."
         aside={

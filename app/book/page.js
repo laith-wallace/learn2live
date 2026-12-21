@@ -25,7 +25,6 @@ export default function BookPage() {
   return (
     <>
       <PageHeader
-        note="Bookings and enquiries"
         title={<>Book a <span className="text-accent">programme</span></>}
         lede={
           <>

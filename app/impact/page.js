@@ -24,7 +24,6 @@ export default function ImpactPage() {
   return (
     <>
       <PageHeader
-        note="Impact"
         landscape
         photo="/images/our-son/our-son-q-and-a.jpg"
         title={<>What <span className="text-accent">changes</span></>}

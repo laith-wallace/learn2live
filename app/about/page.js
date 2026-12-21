@@ -35,7 +35,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        note="About Learn 2 Live Legacy"
         photo="/jermaine-wong-profile.jpg"
         title={<>Lasting change starts <span className="text-accent">on the inside.</span></>}
         lede="Learn 2 Live Legacy exists to change how young people, families and institutions respond to pain. We work to move them away from retaliation, silence and hopelessness, and towards forgiveness, responsibility and healing."

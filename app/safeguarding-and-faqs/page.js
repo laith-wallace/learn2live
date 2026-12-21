@@ -139,7 +139,6 @@ export default function SafeguardingPage() {
   return (
     <>
       <PageHeader
-        note="For schools and families"
         title={<><span className="text-accent">Safeguarding</span> and FAQs</>}
       >
         <a href="#faq" className="btn-primary">Frequently asked questions</a>

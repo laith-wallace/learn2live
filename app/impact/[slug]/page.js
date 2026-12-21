@@ -49,11 +49,12 @@ export default async function CaseStudyPage({ params }) {
   return (
     <>
       <PageHeader
-        note={<Link href="/impact" className="inline-link">Impact · {c.settingLabel}</Link>}
         detail
         title={c.title}
         lede={c.headline}
-      />
+      >
+        <Link href="/impact" className="arrow-link">All case studies</Link>
+      </PageHeader>
 
       <section className="section">
         <div className={`container ${s.withAside}`}>

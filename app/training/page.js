@@ -40,7 +40,6 @@ export default function TrainingPage() {
   return (
     <>
       <PageHeader
-        note="Staff, youth workers and parents"
         landscape
         photo="/Our Son Photo Gallery/Our Son-41.jpg"
         title={<>Training for the adults who <span className="text-accent">hold the line</span></>}

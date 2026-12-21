@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import styles from './PageHeader.module.css';
 
-export default function PageHeader({ title, lede, children, aside, note, photo, landscape, detail }) {
+export default function PageHeader({ title, lede, children, aside, photo, landscape, detail }) {
   const layout = photo ? styles.feature : aside ? styles.split : styles.compact;
   return (
     <header className={styles.header}>
       <div className={`container ${layout}`}>
         <div className={styles.text}>
-          {note && <p className="kicker">{note}</p>}
           <h1 className={`display-xl ${detail ? styles.detail : styles.title}`}>{title}</h1>
           {lede && <p className={`text-lg ${styles.lede}`}>{lede}</p>}
           {children && <div className={`btn-row ${styles.actions}`}>{children}</div>}

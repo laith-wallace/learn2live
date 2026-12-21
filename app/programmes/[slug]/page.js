@@ -44,12 +44,12 @@ export default async function ProgrammePage({ params }) {
   return (
     <>
       <PageHeader
-        note={<Link href="/programmes" className="inline-link">Programmes</Link>}
         title={<span className="text-accent">{p.name}</span>}
         lede={p.tagline}
         aside={<QuickFacts items={p.facts} />}
       >
         <Link href={bookHref} className="btn-primary">Book {p.name}</Link>
+        <Link href="/programmes" className="btn-ghost">All programmes</Link>
       </PageHeader>
 
       <section className="section">

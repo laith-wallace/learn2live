@@ -58,7 +58,6 @@ export default function ProgrammesPage() {
   return (
     <>
       <PageHeader
-        note="The Forgiveness Framework"
         landscape
         photo="/images/our-son/our-son-stage-wide.jpg"
         title={<span className="text-accent">Programmes</span>}
