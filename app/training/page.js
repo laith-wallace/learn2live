@@ -70,9 +70,7 @@ export default function TrainingPage() {
               </p>
               <Link href="/book?enquiry=training#enquiry" className="btn-primary">Enquire about training</Link>
             </div>
-            <div className={s.proof}>
-              <Quote {...QUOTES.steveChalkeShort} size="sm" />
-            </div>
+            <Quote {...QUOTES.steveChalkeShort} size="sm" />
             <CaseStudyCard study={getCaseStudy('what-we-carry')} />
           </aside>
         </div>

@@ -180,10 +180,10 @@
 .quoteList {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
 }
 
-.quoteList > * + * {
+.quoteList > div {
   padding-top: 40px;
   border-top: 1px solid var(--border);
 }
@@ -315,4 +315,12 @@
 
 @media (max-width: 760px) {
   .manifesto, .principles { grid-template-columns: minmax(0, 1fr); }
+}
+
+.caseHero {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius);
 }

@@ -136,7 +136,14 @@ const jsonLd = {
       creativeWorkStatus: 'In development',
       url: `${BASE_URL}/my-name-is-trudy-ann`,
     },
-    programme('the-encounter', 'The Encounter', 'One day that opens the conversation: a performance of Our Son, a live Q&A and a workshop.'),
+    {
+      '@type': 'Service',
+      '@id': `${BASE_URL}/#the-encounter`,
+      name: 'The Encounter',
+      serviceType: 'Public speaking',
+      provider: { '@id': `${BASE_URL}/#jermaine-wong` },
+      url: `${BASE_URL}/programmes/the-encounter`,
+    },
     programme('the-programme', 'The Programme', 'Six sessions with a core group of up to 15 young people, built around STEPS, ending with a spoken word showcase.'),
     programme('the-full-framework', 'The Full Framework', 'A whole-school performance, workshops, spoken word, a short film made by young people, and a premiere.'),
     {

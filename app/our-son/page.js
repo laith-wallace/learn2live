@@ -129,7 +129,6 @@ export default function OurSonPage() {
             <p>
               Our Son tours to schools, alternative provision, theatres, churches and community venues. It works on a
               full stage or in a school hall. It is the opening of{' '}
-              <Link href="/programmes/the-encounter" className="inline-link">The Encounter</Link> and{' '}
               <Link href="/programmes/the-full-framework" className="inline-link">The Full Framework</Link>, and it
               can also be booked on its own, followed by a Q&amp;A.
             </p>
@@ -163,7 +162,7 @@ export default function OurSonPage() {
 
       <CtaBand
         title="Bring Our Son to your school or venue."
-        text="Book it on its own with a Q&A, or as the opening of The Encounter or The Full Framework."
+        text="Book it on its own with a Q&A, or as the opening of The Full Framework."
       >
         <Link href="/book?enquiry=our-son#enquiry" className="btn-primary">Book a performance</Link>
       </CtaBand>

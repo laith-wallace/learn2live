@@ -88,9 +88,7 @@ export default function BookPage() {
             />
           </div>
           <aside className={s.aside} aria-label="Why book with us">
-            <div className={s.proof}>
-              <Quote {...QUOTES.markPrince} size="sm" />
-            </div>
+            <Quote {...QUOTES.markPrince} size="sm" />
             <div className={s.proof}>
               <ul className="prose">
                 {TRUST.map((t) => (

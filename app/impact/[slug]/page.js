@@ -50,8 +50,20 @@ export default async function CaseStudyPage({ params }) {
     <>
       <PageHeader
         detail
+        backdrop={c.backdrop}
         title={c.title}
         lede={c.headline}
+        aside={c.heroImage && (
+          <Image
+            src={c.heroImage.src}
+            alt={c.heroImage.alt}
+            width={c.heroImage.width}
+            height={c.heroImage.height}
+            className={s.caseHero}
+            priority
+            sizes="(max-width: 510px) 90vw, (max-width: 800px) 460px, (max-width: 1180px) 40vw, 460px"
+          />
+        )}
       >
         <Link href="/impact" className="arrow-link">All case studies</Link>
       </PageHeader>

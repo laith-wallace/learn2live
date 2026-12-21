@@ -5,9 +5,9 @@ import { PROGRAMMES } from '../../lib/programmes';
 import s from '../inner.module.css';
 
 export const metadata = {
-  title: 'Programmes for schools · Learn 2 Live Legacy',
+  title: 'Public speaking and school programmes · Learn 2 Live Legacy',
   description:
-    'The Encounter, The Programme and The Full Framework: theatre-led programmes on conflict, identity and forgiveness for ages 13 and up.',
+    'Book Jermaine Wong to speak at your event or compare our theatre-led programmes for schools and youth groups.',
   alternates: { canonical: '/programmes' },
 };
 
@@ -15,25 +15,25 @@ const COMPARE = [
   {
     label: 'Best for',
     values: [
-      'Opening the conversation with a year group',
+      'Councils, conferences, schools and community events',
       'Changing habits in a core group',
       'Changing culture across a school or community',
     ],
   },
-  { label: 'Length', values: ['One day', 'Six sessions', 'Six sessions, plus the performance and premiere'] },
+  { label: 'Length', values: ['Agreed for each event', 'Six sessions', 'Six sessions, plus the performance and premiere'] },
   {
     label: 'Includes',
     values: [
-      'Performance of Our Son, Q&A, workshop',
+      'Jermaine Wong speaking on conflict and forgiveness',
       'STEPS, the Seven Levels, drama and spoken word',
       'Everything in The Programme, plus a whole-school performance, a film made by young people and a staff session',
     ],
   },
   {
     label: 'Public moment',
-    values: ['Q&A with the audience', 'A spoken word showcase', 'A film premiere with live spoken word'],
+    values: ['Keynote, panel discussion or spoken word and talk', 'A spoken word showcase', 'A film premiere with live spoken word'],
   },
-  { label: 'Price from', values: PROGRAMMES.map((p) => p.priceFrom) },
+  { label: 'Fee', values: PROGRAMMES.map((p) => p.priceLabel ?? `From ${p.priceFrom}`) },
 ];
 
 const ALSO = [
@@ -61,7 +61,7 @@ export default function ProgrammesPage() {
         landscape
         photo="/images/our-son/our-son-stage-wide.jpg"
         title={<span className="text-accent">Programmes</span>}
-        lede="Every Learn 2 Live Legacy programme starts from the same place: young people already carry more than we see. Our work gives them a story to see it in, a language to talk about it, and a practised choice for the moment conflict happens."
+        lede="From a keynote at a council event to six sessions with a group of young people, Jermaine Wong uses stories, theatre and spoken word to explore how we respond to conflict."
       >
         <Link href="/book" className="btn-primary">Book a programme</Link>
         <a href="#compare" className="btn-ghost">Compare the programmes</a>
@@ -70,10 +70,9 @@ export default function ProgrammesPage() {
       <section className="section" id="compare" aria-labelledby="compare-title">
         <div className="container">
           <div className="section-head">
-            <h2 id="compare-title" className="display-lg">Choose the depth that fits your setting</h2>
+            <h2 id="compare-title" className="display-lg">Choose what fits your audience</h2>
             <p>
-              Each programme can be adapted for mainstream schools, alternative provision, pupil referral units,
-              youth services and community groups.
+              Invite Jermaine to speak at your event or work with us over several sessions with young people.
             </p>
           </div>
 
@@ -92,7 +91,7 @@ export default function ProgrammesPage() {
               </thead>
               <tbody>
                 {COMPARE.map((row) => (
-                  <tr key={row.label} className={row.label === 'Price from' ? s.priceRow : undefined}>
+                  <tr key={row.label} className={row.label === 'Fee' ? s.priceRow : undefined}>
                     <th scope="row">{row.label}</th>
                     {row.values.map((v, i) => (
                       <td key={i} data-label={PROGRAMMES[i].name}>{v}</td>
@@ -184,7 +183,7 @@ export default function ProgrammesPage() {
       <section className="section" aria-labelledby="steps-title">
         <div className="container">
           <div className="section-head">
-            <h2 id="steps-title" className="display-lg">At the heart of every programme: STEPS</h2>
+            <h2 id="steps-title" className="display-lg">STEPS in our school programmes</h2>
             <p className="text-lg">
               When conflict hits, there is a second before the reaction. STEPS gives young people and staff a shared
               language for that second.

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Encounter from './Encounter';
 import PageHeader from '../../../components/ui/PageHeader';
 import QuickFacts from '../../../components/ui/QuickFacts';
 import Quote from '../../../components/ui/Quote';
@@ -26,20 +27,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-/**
- * Programme page template. Same order on every programme so a teacher
- * who reads one can read them all: header + quick facts, what changes,
- * how it runs, extras, then booking with proof beside it.
- */
 export default async function ProgrammePage({ params }) {
   const { slug } = await params;
   const p = getProgramme(slug);
   if (!p) notFound();
 
+  const bookHref = `/book?enquiry=${p.enquiry}#enquiry`;
+  if (slug === 'the-encounter') return <Encounter programme={p} bookHref={bookHref} />;
+
   const study = getCaseStudy(p.caseStudy);
   const quote = QUOTES[p.proofQuote];
   const others = PROGRAMMES.filter((o) => o.slug !== p.slug);
-  const bookHref = `/book?enquiry=${p.enquiry}#enquiry`;
 
   return (
     <>
@@ -106,9 +104,7 @@ export default async function ProgrammePage({ params }) {
               <Link href={bookHref} className="btn-primary">Book {p.name}</Link>
             </div>
             {quote ? (
-              <div className={s.proof}>
-                <Quote {...quote} size="sm" />
-              </div>
+              <Quote {...quote} size="sm" />
             ) : null}
             {study ? <CaseStudyCard study={study} /> : null}
           </aside>
@@ -128,7 +124,7 @@ export default async function ProgrammePage({ params }) {
                 </Link>
                 <div>
                   <p className={s.rowBody}>{o.summary}</p>
-                  <p className={s.rowPrice}>From {o.priceFrom}</p>
+                  <p className={s.rowPrice}>{o.priceLabel ?? `From ${o.priceFrom}`}</p>
                 </div>
               </li>
             ))}

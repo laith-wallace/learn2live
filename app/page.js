@@ -2,8 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '../lib/site';
 import { PROGRAMMES } from '../lib/programmes';
-import { QUOTES } from '../lib/quotes';
-import Quote from '../components/ui/Quote';
+import { TESTIMONIALS } from '../lib/quotes';
+import BbcInterview from '../components/BbcInterview';
+import EventGallery from '../components/EventGallery';
+import TestimonialCarousel from '../components/ui/TestimonialCarousel';
 import LogoStrip from '../components/ui/LogoStrip';
 import CtaBand from '../components/ui/CtaBand';
 import YouTubeFacade from '../components/shared/YouTubeFacade/YouTubeFacade';
@@ -86,10 +88,11 @@ export default function Home() {
               <span className={styles.heroStoryLabel}>Jermaine Wong at The Restoration Revolution, London</span>
               <span className="arrow-link" aria-hidden="true">Read the story</span>
             </Link>
-            <p className={styles.heroCredit}>Photo: Becky Wood for SHiFT</p>
           </div>
         </div>
       </section>
+
+      <BbcInterview />
 
       {/* Why this work exists */}
       <section className="section" aria-labelledby="why-title">
@@ -161,7 +164,9 @@ export default function Home() {
                 </h3>
                 <p className={styles.waySummary}>{p.summary}</p>
                 <p className={styles.wayPrice}>
-                  <span className={styles.wayPriceLabel}>From</span> {p.priceFrom}
+                  {p.priceLabel ? <span className={styles.fee}>{p.priceLabel}</span> : (
+                    <><span className={styles.wayPriceLabel}>From</span> {p.priceFrom}</>
+                  )}
                 </p>
                 <Link href={`/programmes/${p.slug}`} className="arrow-link">
                   Find out more<span className="sr-only"> about {p.name}</span>
@@ -192,26 +197,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What people notice */}
-      <section className="section section--surface" aria-labelledby="notice-title">
+      <div className="section section--surface" id="testimonials">
         <div className="container">
-          <div className="section-head">
-            <h2 id="notice-title" className="display-lg">What people notice</h2>
-          </div>
-          <div className={styles.quotes}>
-            <div className={styles.quoteFeature}>
-              <Quote {...QUOTES.markPrince} size="lg" />
-            </div>
-            <div className={styles.quoteStack}>
-              <Quote {...QUOTES.steveChalkeShort} size="sm" />
-            </div>
-          </div>
+          <TestimonialCarousel quotes={TESTIMONIALS} />
           <div className={styles.logos}>
             <LogoStrip />
           </div>
           <Link href="/impact" className="btn-ghost">See our impact</Link>
         </div>
-      </section>
+      </div>
+
+      <EventGallery />
 
       <CtaBand
         title="Bring the work to your young people."

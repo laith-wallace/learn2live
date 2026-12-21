@@ -71,3 +71,36 @@
   .lede { margin-top: 18px; }
   .actions { margin-top: 24px; }
 }
+
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 0 10%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 50%);
+}
+
+.backdrop img {
+  object-fit: cover;
+  object-position: right top;
+}
+
+.stage .text { max-width: 50%; }
+.stage .detail { font-size: clamp(2rem, 4vw, 3.65rem); }
+
+@media (max-width: 900px) {
+  .backdrop {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1.2;
+    max-height: 440px;
+    margin-inline: calc(-1 * var(--gutter));
+    mask-image: linear-gradient(to top, transparent, black 26%);
+  }
+  .stage .text { max-width: none; padding-top: 0; }
+  .stage .detail { font-size: clamp(1.95rem, 8vw, 3rem); }
+}
